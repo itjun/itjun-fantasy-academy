@@ -47,7 +47,7 @@ export function App() {
 
   useEffect(() => {
     journal().then(data => setEntries(data.entries))
-      .catch(() => setWarning('无法读取本机档案，请检查浏览器存储权限。仍然可以练习。'))
+      .catch(() => setWarning('无法读取本机档案，请检查应用的存储权限。仍然可以练习。'))
       .finally(() => setLoading(false))
   }, [])
 
