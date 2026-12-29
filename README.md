@@ -1,6 +1,6 @@
 # 奇幻学园
 
-`itjun-fantasy-academy` 是奇幻系列的儿童学习应用。桌面版用 Go 和 Wails v3，网页版和桌面版共用 React、TypeScript 练习页。答题和计分都在本机完成。
+奇幻学园是一款单机儿童学习应用。题库随应用安装，断网也能答题、计分和查看学习记录。无需账号，学习档案只保存在本机。检查和下载新版本时会连接 GitHub，不上传学习档案。
 
 ## 从哪儿开始
 
@@ -26,49 +26,56 @@
 - 「学习记录」可筛选学科、查看近七天练习量和逐题答案。筛选时正确率只算对应学科，耗时按整轮统计。重练不会刷新历史最佳。
 - 每次交卷后才保存记录。中途退出不会保留未交卷的答案。
 
-## 手机、平板与桌面同步
+## 备份和迁移学习档案
 
-记录存在浏览器或 WebView 的 IndexedDB 中。原「奇幻学园」网页版或桌面版同一存储空间内的加减法最佳用时仍可读取。独立的 WPF 算术程序使用另一份数据，不会自动导入。
+记录存在应用内的 IndexedDB 中。卸载或清除应用数据前，先在「同步」中导出 JSON 档案。每份最多 5000 轮，记录较多时请逐份导出。也可以复制档案文本，保存到本地文件。
 
-1. 在「同步」中导出 JSON 档案。每份最多 5000 轮。下载受限时可以复制档案文本。
-2. 把档案传到另一台设备，在「同步」中导入。确认新增数量后再点「确认合并」。
-3. 如果两台设备都做过练习，把合并后的档案传回第一台设备。重复导入不重复计分。
+在另一台电脑上打开奇幻学园，选择「同步」导入文件，确认条数后点「确认合并」。已有记录会保留，重复导入不重复计分。档案包含答题内容和时间，只合并同一个孩子的记录。
 
-档案包含答题内容和时间，不含姓名。只给同一个孩子的设备合并。不同设备没有自动云同步，清除浏览器或应用数据前先导出。旧版本只有最佳用时、没有答题明细的记录不随档案导出。
+应用仍会读取同一存储空间内旧版加减法最佳用时。没有答题明细的旧用时不随档案导出。独立的 WPF 算术程序使用另一份数据。
+
+## 桌面版安装与更新
+
+正式版从 [GitHub Releases](https://github.com/itjun/itjun-fantasy-academy/releases) 下载。
+
+| 系统 | 安装包 | 安装与更新 |
+| --- | --- | --- |
+| macOS 13 及以上，Apple 芯片 | DMG | 将应用拖到「应用程序」后再运行。使用 ad-hoc 签名，未经 Apple 公证，首次打开请看映像内的安装指南 |
+| Windows x64 | ZIP | 需要 WebView2。解压到可写目录后运行 exe |
+| Linux x64 | tar.gz | 需要 GTK 4、WebKitGTK 6.0。解压到可写目录后运行 `itjun-fantasy-academy` |
+| Debian 13、Ubuntu 24.04 及以上，x64 | deb | 用 `sudo apt install ./安装包文件名.deb` 安装。应用内更新通过 pkexec 请求管理员授权 |
+
+主页的「检查更新」可查看版本和更新说明。安装前会校验清单签名、包大小和 SHA-256，安装完成后自动重启。下载可以取消，再次下载时尝试续传。答题时不会弹窗，返回主页再提示。
+
+应用启动约 10 秒后检查一次，之后约每 6 小时检查。窗口恢复时会补查，两次补查至少间隔 10 分钟。可选更新支持跳过、24 小时后提醒或关闭提醒。关闭提醒后仍定期检查最低支持版本。离线时不会因为检查失败中断练习，已缓存且验签通过的强制更新仍然有效。
 
 ## 本地开发
 
-使用 Node.js 24.12+ 或 26 和 npm。桌面端需要 Go 1.26+ 和系统 WebView，Windows 使用 WebView2。以下命令在仓库根目录运行。
+使用 Go 1.27.5、Node.js 26 LTS（见 `.node-version`）、npm 11 和 Python 3.10+。Wails 与前端运行时锁定为 3.2.0。React 19、TypeScript 7 和 Vite 8 构建应用内嵌界面。无需启动服务器。
+
+macOS 需要 Xcode Command Line Tools。Ubuntu 24.04 需要 `build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libx11-dev`。Windows 将下列命令中的 `python3` 换为 `python`。
 
 ```sh
-npm --prefix frontend ci
+python3 build.py                   # 只构建，产物在 bin/
+python3 build.py --launch          # 构建并启动
+python3 build.py --package         # 构建并打包
+python3 build.py --install --launch  # 请先退出旧版，再安装并启动
 npm --prefix frontend test
-npm --prefix frontend run dev
+go test ./...
 ```
 
-按 Vite 输出的本地地址打开浏览器。另开终端构建并启动桌面版。
+脚本按 lockfile 安装依赖，在 `bin/tools` 单独准备与 go.mod 匹配的 Wails CLI。加 `--full` 强制重新安装前端依赖。安装目标分别为 macOS 的 /Applications、Linux 的 ~/.local 和 Windows 的开始菜单快捷方式（指向 bin 中的 exe）。也可用 Task 的 `build`、`run`、`package`、`install`、`test` 任务。
 
-```sh
-npm --prefix frontend run build
-go run .
-```
+在 Mac 上可用 `--target windows --package` 或 `--target linux --package` 交叉打包。Linux 交叉构建使用 Wails purego，生成 deb 还需要 dpkg-deb。正式发布使用各平台原生构建。只调试界面时，先执行 `npm --prefix frontend ci`、`npm --prefix frontend run build`，再运行 `go run .`。这种临时构建不启用自动更新。
 
-Go 嵌入 `frontend/dist`，修改前端后需重新构建前端，再编译桌面版。项目通过 go.mod 指定 Wails 版本，不依赖全局 Wails CLI。
+## 发布维护
 
-### Windows 版
+- 构建脚本优先使用 `--version vX.Y.Z`，否则取最近的版本标签。首次无标签时取 frontend/package.json 的版本号。最低支持版本由 [发布策略](release/update-policy.json) 控制，调高前要确认旧版用户可以更新。
+- 仓库只保存 [Ed25519 公钥](internal/updater/pubkey.go)。私钥在发布者本机的 `~/.config/itjun-fantasy-academy-release/update_sign.key`，需单独备份。仓库 Actions Secret `UPDATE_SIGN_KEY` 应与该公钥匹配。更换公钥会影响旧客户端验签。
+- 手动运行 Release 工作流只构建和测试。正式发布在干净的 main 上执行 `scripts/publish.sh`，首次使用项目版本，以后递增补丁号。可用 `scripts/release.sh vX.Y.Z -F notes.md` 指定版本和说明。两个脚本都会推送 main 和附注标签，等待工作流，再校验发布清单。
+- 工作流核对四个包、生成并签名 latest.json、用内置公钥复验，再公开草稿。带预发布后缀的版本不会成为 latest。首次正式发布前，客户端没有可用更新清单。
 
-```powershell
-npm --prefix frontend run build
-go build -trimpath -tags production -ldflags '-H windowsgui -s -w' -o bin/itjun-fantasy-academy.exe .
-```
-
-### 网页版
-
-```sh
-npm --prefix frontend run build:web
-```
-
-`bin/web` 是独立的静态网站，按域名根目录设计。通过 HTTPS 或 localhost 访问，首次加载并完成缓存后可以离线重开。直接双击 index.html 不能代替 Web 服务。桌面版已内置全部练习资源，不需要网络或额外服务。
+更新与发布代码改编自 [Andrew](https://github.com/itjun/andrew)，保留 [MIT 许可声明](docs/Andrew-LICENSE.txt)。
 
 ## 维护题库
 
