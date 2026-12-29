@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install GTK and WebKit
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libx11-dev
+      - name: Build and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--full --package)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then args+=(--version "$GITHUB_REF_NAME"); fi
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            python build.py "${args[@]}"
+          else
+            python3 build.py "${args[@]}"
+          fi
+      - name: Test
+        run: |
+          npm --prefix frontend test
+          go test ./...
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages-${{ runner.os }}
+          path: |
+            bin/itjun-fantasy-academy-*.dmg
+            bin/itjun-fantasy-academy-*.zip
+            bin/itjun-fantasy-academy-*.tar.gz
+            bin/itjun-fantasy-academy-*.deb
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && github.repository == 'itjun/itjun-fantasy-academy'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ github.ref_name }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          pattern: packages-*
+          merge-multiple: true
+      - name: Collect release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git for-each-ref "refs/tags/$VERSION" --format='%(contents)' > notes.md
+          gh api --paginate "repos/$GH_REPO/releases?per_page=100" \
+            --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name' > published-tags.txt
+      - name: Sign and verify update manifest
+        env:
+          UPDATE_SIGN_KEY: ${{ secrets.UPDATE_SIGN_KEY }}
+        run: scripts/sign-release.sh "$VERSION" dist notes.md published-tags.txt
+      - name: Publish complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp docs/macos-install.txt dist/
+          if [[ "$VERSION" == *-* ]]; then
+            publish=(--prerelease --latest=false)
+          else
+            publish=(--latest)
+          fi
+          # 草稿不可见，上传完整后再切换 latest。禁止覆盖已公开的签名包。
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            test "$(gh release view "$VERSION" --json isDraft -q .isDraft)" = true
+            gh release upload "$VERSION" dist/* --clobber
+          else
+            gh release create "$VERSION" dist/* --draft --verify-tag --title "$VERSION" --notes-file notes.md
+          fi
+          gh release edit "$VERSION" --draft=false "${publish[@]}"
