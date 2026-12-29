@@ -1,0 +1,24 @@
+version: '3'
+
+vars:
+  PYTHON: '{{if eq OS "windows"}}python{{else}}python3{{end}}'
+
+tasks:
+  build:
+    desc: 构建当前系统的桌面应用
+    cmds: ['{{.PYTHON}} build.py {{.CLI_ARGS}}']
+  package:
+    desc: 生成当前系统的发布包
+    cmds: ['{{.PYTHON}} build.py --package {{.CLI_ARGS}}']
+  run:
+    desc: 构建并启动本机应用
+    cmds: ['{{.PYTHON}} build.py --launch {{.CLI_ARGS}}']
+  install:
+    desc: 安装并启动本机应用
+    cmds: ['{{.PYTHON}} build.py --install --launch {{.CLI_ARGS}}']
+  test:
+    desc: 验证桌面更新与练习逻辑
+    cmds:
+      - task: build
+      - npm --prefix frontend test
+      - go test ./...

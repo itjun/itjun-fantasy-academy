@@ -3,3 +3,7 @@
 /frontend/dist/
 *.log
 .DS_Store
+
+*.syso
+*.key
+__pycache__/

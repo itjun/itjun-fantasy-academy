@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=奇幻学园
+Exec=itjun-fantasy-academy
+Icon=itjun-fantasy-academy
+Terminal=false
+Categories=Education;
+StartupWMClass=com.itjun.fantasyacademy
