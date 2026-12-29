@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatTime, isNewRecord, loadRecord } from './records'
 import { Practice } from './subjects/math/Practice'
+import { Typing } from './subjects/typing/Typing'
 import { Quiz } from './learning/Quiz'
 import { Clock, stages } from './learning/Widgets'
 import { Home, Mixer } from './learning/Home'
@@ -13,7 +14,7 @@ import { finish, grade, pending, progress, type Entry, type Report } from './lea
 import Updates from './Updates'
 import { journal } from './learning/storage'
 
-const pages = ['闯关', '单科', '混合', '错题本', '成长册', '学习记录', '同步'] as const
+const pages = ['闯关', '单科', '混合', '打字', '错题本', '成长册', '学习记录', '同步'] as const
 type Page = typeof pages[number]
 
 function bestFor(course: Course, reports: Report[]) {
@@ -122,7 +123,7 @@ export function App() {
     <header className="mast">
       <h1><span aria-hidden="true">✦</span> 奇幻学园</h1>
       <div>今天 {todayCount} 轮　<span className="coin">★ {stars}</span></div>
-      <Updates isSaving={isSaving} />
+      <Updates isSaving={isSaving} isTyping={page === '打字'} />
     </header>
     <nav aria-label="学园导航">{pages.map(name => <button key={name} onClick={() => go(name)}
       disabled={isSaving} aria-current={page === name ? 'page' : undefined}>
@@ -132,6 +133,7 @@ export function App() {
     {page === '闯关' && <Trail reports={reports} enter={enter} />}
     {page === '单科' && <Home initial={course} reports={reports} start={start} />}
     {page === '混合' && <Mixer initial={mix} start={start} />}
+    {page === '打字' && <Typing />}
     {page === '错题本' && <Mistakes reports={reports} retry={start} />}
     {page === '成长册' && <Growth reports={reports} />}
     {page === '学习记录' && <History reports={reports} retry={start} />}

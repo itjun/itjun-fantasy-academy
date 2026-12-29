@@ -14,7 +14,7 @@ const call = (method: string, ...args: unknown[]) => Call.ByName('main.AppUpdate
 const size = (bytes: number) => (bytes / 1048576).toFixed(1) + ' MB'
 
 // 仅在学园主页挂载，答题期间的更新提示等回到主页再显示。
-export default function Updates({ isSaving }: { isSaving: boolean }) {
+export default function Updates({ isSaving, isTyping }: { isSaving: boolean, isTyping: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const lock = useRef(false)
   const [isPending, setPending] = useState(false)
@@ -49,8 +49,8 @@ export default function Updates({ isSaving }: { isSaving: boolean }) {
   }, [])
 
   useEffect(() => {
-    if (!isSaving && (state?.prompt || isBlocked)) dialog.current?.showModal()
-  }, [state?.prompt, isSaving, isBlocked])
+    if (!isSaving && (isBlocked || (state?.prompt && !isTyping))) dialog.current?.showModal()
+  }, [state?.prompt, isSaving, isBlocked, isTyping])
 
   async function run(method: string, ...args: unknown[]) {
     if (lock.current || isSaving) return

@@ -66,9 +66,7 @@ nav button { padding-inline: 17px; }
 }
 @media (max-width: 680px) {
   .mast { padding-bottom: 9px; }
-  nav { display: grid; grid-template-columns: repeat(12, 1fr); padding: 0 0 10px; gap: 4px; }
-  nav button:nth-child(-n+4) { grid-column: span 3; }
-  nav button:nth-child(n+5) { grid-column: span 4; }
+  nav { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 0 10px; gap: 4px; }
   nav button, nav button[aria-current] {
     padding: 10px 7px; font-size: 14px; border-radius: 10px; flex: 1 0 auto; box-shadow: none;
   }
