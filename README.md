@@ -66,7 +66,7 @@ go test ./...
 
 脚本按 lockfile 安装依赖，在 `bin/tools` 单独准备与 go.mod 匹配的 Wails CLI。加 `--full` 强制重新安装前端依赖。安装目标分别为 macOS 的 /Applications、Linux 的 ~/.local 和 Windows 的开始菜单快捷方式（指向 bin 中的 exe）。也可用 Task 的 `build`、`run`、`package`、`install`、`test` 任务。
 
-在 Mac 上可用 `--target windows --package` 或 `--target linux --package` 交叉打包。Linux 交叉构建使用 Wails purego，生成 deb 还需要 dpkg-deb。正式发布使用各平台原生构建。只调试界面时，先执行 `npm --prefix frontend ci`、`npm --prefix frontend run build`，再运行 `go run .`。这种临时构建不启用自动更新。
+在 Mac 上可用 `--target windows --package` 或 `--target linux --package` 交叉打包。Linux 交叉构建使用 Wails purego，生成 deb 还需要 dpkg-deb。正式发布时，Windows 和 Linux 使用原生构建，macOS 在 Intel Mac 上交叉编译并检查 DMG 内的程序为 arm64。只调试界面时，先执行 `npm --prefix frontend ci`、`npm --prefix frontend run build`，再运行 `go run .`。这种临时构建不启用自动更新。
 
 ## 发布维护
 

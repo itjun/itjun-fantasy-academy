@@ -64,7 +64,11 @@ test "$(readlink "$mount_dir/Applications")" = /Applications
 cmp "$guide_path" "$mount_dir/安装指南.txt"
 cmp "$plist_path" "$mount_dir/$app_name/Contents/Info.plist"
 cmp "$app_path/Contents/MacOS/$executable" "$mount_dir/$app_name/Contents/MacOS/$executable"
-/usr/bin/lipo -archs "$mount_dir/$app_name/Contents/MacOS/$executable"
+arch="$(/usr/bin/lipo -archs "$mount_dir/$app_name/Contents/MacOS/$executable")"
+if [[ "$arch" != arm64 ]]; then
+  echo "DMG 内主程序架构为 $arch，预期 arm64" >&2
+  exit 1
+fi
 
 /usr/bin/hdiutil detach "$mount_dir" -quiet
 is_mounted=false
