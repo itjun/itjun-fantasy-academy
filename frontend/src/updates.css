@@ -1,0 +1,19 @@
+.mast { flex-wrap: wrap; }
+.mast > h1 { margin-right: auto; }
+.mast .check-version { margin-left: 12px; }
+.updates {
+  width: min(460px, 94vw); padding: 20px 24px 24px; font-weight: 400;
+  background: #fffef9; color: #35455e; border: 3px solid #ebc998; border-radius: 22px;
+  max-height: 88vh; overflow-wrap: anywhere; line-height: 1.55; font-size: 16px;
+}
+.updates::backdrop { background: #23365366; }
+.update-title { display: flex; justify-content: space-between; align-items: center; }
+.updates h3, .updates p, .updates label, .updates .actions { margin: 12px 0 0; }
+.updates pre { font: inherit; white-space: pre-wrap; }
+.updates summary { cursor: pointer; }
+.updates label { display: flex; align-items: center; gap: 6px; }
+.updates input { width: 18px; height: 18px; accent-color: var(--berry); }
+.updates progress { display: block; width: 100%; }
+.updates [role=alert] { color: #a23154; }
+.updates .actions { gap: 12px; justify-content: flex-start; }
+.updates .actions button { font-size: 16px; padding: 10px 12px; }

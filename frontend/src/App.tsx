@@ -10,6 +10,7 @@ import { Answers, Growth, History, Mistakes } from './learning/Journal'
 import { Sync } from './learning/Sync'
 import { startRound, courseById, type Round, type Course } from './learning/courses'
 import { finish, grade, pending, progress, type Entry, type Report } from './learning/archive'
+import Updates from './Updates'
 import { journal } from './learning/storage'
 
 const pages = ['闯关', '单科', '混合', '错题本', '成长册', '学习记录', '同步'] as const
@@ -121,6 +122,7 @@ export function App() {
     <header className="mast">
       <h1><span aria-hidden="true">✦</span> 奇幻学园</h1>
       <div>今天 {todayCount} 轮　<span className="coin">★ {stars}</span></div>
+      <Updates isSaving={isSaving} />
     </header>
     <nav aria-label="学园导航">{pages.map(name => <button key={name} onClick={() => go(name)}
       disabled={isSaving} aria-current={page === name ? 'page' : undefined}>
