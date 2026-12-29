@@ -261,4 +261,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Windows CI 重定向输出时可能默认使用 cp1252，无法写入中文构建日志。
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     main()
