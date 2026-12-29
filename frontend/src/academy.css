@@ -1,0 +1,184 @@
+button:disabled { cursor: default; }
+button:disabled:not(.hit, .miss) { opacity: .68; }
+button.link, button.link:hover { padding: 6px; font-size: 16px; background: none; color: #155e82; box-shadow: none; }
+button.link:hover { text-decoration: underline; }
+button:active { transform: none; }
+.actions { flex-wrap: wrap; }
+h3 { margin: 0; font-size: 18px; color: #35455e; }
+main { align-self: flex-start; }
+.campus { margin-block: auto; padding-bottom: 8px; }
+.mast { justify-content: space-between; padding: 0 12px 20px; font-weight: bold; color: #375970; }
+.mast h1 span { color: #e5a228; }
+.coin { display: inline-block; background: #fff2c0; border: 2px solid #f4d682; padding: 6px 14px; color: #864b05; border-radius: 24px; }
+nav { display: flex; gap: 7px; padding: 0 24px; align-items: end; }
+nav button {
+  border-radius: 15px 15px 0 0; padding: 13px 23px 12px; box-shadow: none;
+  background: #bcdfea; color: #254e65; font-size: 17px; position: relative;
+}
+nav button:hover { background: #e3f9ff; }
+nav button[aria-current] { background: #fffef9; color: #a23154; padding-top: 17px; box-shadow: 0 4px #fffef9; }
+nav small { background: #b63855; color: white; border-radius: 16px; margin-left: 5px; padding: 1px 6px; }
+.paper.home, .growth { display: grid; grid-template-columns: 40% 60%; padding: 0; }
+.home h2, .page h2 { font-size: 24px; }
+.subject-list { padding: 34px 26px 38px 32px; border-right: 2px dashed #eadcc7; }
+.subject-list h2 { margin: 0 8px 16px; }
+.subject-list button {
+  display: flex; align-items: center; width: 100%; gap: 14px; padding: 9px 12px;
+  background: transparent; color: #394258; box-shadow: none; border-radius: 12px;
+  text-align: left; min-height: 62px; margin: 3px 0;
+}
+.subject-list button:hover { background: #fff6e4; }
+.subject-list button[aria-pressed=true] { background: #ffe7e6; color: #a92c51; }
+.subject-list span {
+  display: inline-grid; place-items: center; background: #ffcf76; border-radius: 12px;
+  color: #763f12; font-weight: 900; font-size: 21px; width: 40px; height: 40px;
+}
+.subject-list button:nth-of-type(2) span { background: #ffbcb6; color: #873232; }
+.subject-list button:nth-of-type(3) span { background: #c0deff; color: #285f8e; font-family: Georgia, serif; }
+.subject-list button:nth-of-type(4) span { background: #cceecf; }
+.subject-list button:nth-of-type(5) span { background: #ffe5b9; }
+.subject-list button:nth-of-type(6) span { background: #e4d7fa; }
+.subject-list small { margin-left: auto; font-weight: 500; font-size: 14px; color: #5f6571; }
+.lesson { display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 22px 5%; text-align: center; }
+.lesson img { display: block; width: 215px; margin-bottom: 6px; }
+.lesson h2 { font-size: 28px; }
+.lesson p { margin: 7px 0 20px; color: #6f5a4b; }
+.picker { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 12px; }
+.picker button {
+  color: #375568; padding: 9px 13px; border-radius: 11px; background: #ecf3f6;
+  font-size: 16px; font-weight: bold; box-shadow: none;
+}
+.picker button:hover { background: #d1e9f4; }
+.picker button[aria-pressed=true] { background: #286885; color: #fff; }
+.limits button { padding: 8px 12px; }
+.begin { min-width: 200px; margin: 12px 0; }
+.page { padding: 32px 5% 40px; }
+.page h3 { margin: 20px 0 8px; }
+.page p, .explain p { line-height: 1.8; margin: 12px 0; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.line h3 { margin: 0; }
+.page button { font-size: 16px; padding: 11px 20px; }
+.page button.link { padding: 6px 0; white-space: normal; text-align: left; }
+.promotion { color: #226356; font-weight: bold; }
+.page select { padding: 8px; background: #ecf3f6; border-radius: 10px; }
+.empty { text-align: center; margin: 50px 0; }
+.empty img { width: 200px; }
+.group, .history { margin-top: 18px; border-top: 1px solid var(--line); padding: 20px 0 0; }
+summary { cursor: pointer; color: #24597a; padding: 10px 0 5px; }
+summary:focus-visible { outline: 2px solid #235a95; }
+.history summary b { float: right; }
+.history summary small { display: block; margin: 5px 0 0 20px; color: #5c6472; }
+.answer-list { list-style: decimal; max-width: 650px; text-align: left; margin: 12px auto; padding: 0 0 0 30px; }
+.answer-list li { border-bottom: 1px dashed #e7d8c2; padding: 9px 0; line-height: 1.65; }
+.answer-list li > div { display: inline-block; margin-right: 18px; }
+.answer-list small { display: block; color: #586477; }
+.answer-list del { margin-right: 10px; }
+.result .reward { font-weight: bold; color: #9b5304; }
+.week { display: flex; align-items: end; justify-content: space-around; text-align: center; padding-block: 10px; }
+.week > div { flex: 1; }
+.week > div > div { margin: 5px auto; width: 55%; max-width: 48px; background: #6bb8ab; border-radius: 6px 6px 0 0; min-height: 2px; }
+.week > div:last-child > div { background: #f18b9c; }
+.growth { grid-template-columns: 1fr 1fr; padding: 0; }
+.growth > div { padding: 32px; }
+.growth > div:first-child { background: #fff8ea; border-radius: 21px 0 0 21px; }
+.companion { text-align: center; font-weight: bold; font-size: 19px; }
+.companion small { font-size: 14px; font-weight: normal; }
+.companion img { display: block; width: 174px; margin: 20px auto 5px; }
+.growth li { list-style: none; line-height: 2; }
+.growth ol, .growth ul { padding: 0; margin: 0; }
+.growth ul li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #eadcc7; }
+.growth li span { font-size: 30px; line-height: 1.4; filter: grayscale(1); }
+.growth li small { margin-left: auto; }
+.growth .earned { color: #19725b; font-weight: bold; }
+.growth .earned span { filter: none; }
+.sync input { text-align: left; border: none; background: #eff6fa; font: inherit; padding: 10px; font-size: 15px; height: auto; }
+.sync textarea { width: 100%; min-height: 125px; resize: vertical; display: block; margin-bottom: 12px; }
+.sync p[role=status] { color: #964424; font-weight: bold; }
+.sync details { margin-top: 8px; }
+.practice h1 { font-size: clamp(17px, 3vw, 26px); letter-spacing: 0; }
+.practice header .link { padding-left: 0; }
+.practice .metric { padding-left: 6px; }
+.question:has(input[maxlength="3"]) { font-size: clamp(20px, 3.3vw, 29px); }
+.quiz { padding-bottom: 34px; }
+.challenge { text-align: center; }
+.challenge h3 { margin: 30px 0 20px; font-size: 26px; outline: 0; }
+.challenge h3[lang=en] { font-size: 40px; font-family: "Trebuchet MS", sans-serif; }
+.options { display: flex; gap: 14px; justify-content: center; margin: 24px auto; flex-wrap: wrap; }
+.options button { min-width: 135px; padding: 16px 20px; white-space: normal; background: #e1eff7; color: #2c546a; box-shadow: 0 3px #9abbcd; }
+.options button:hover:not(:disabled) { background: #cbe8fc; }
+.options span { margin-right: 10px; color: #ac3053; }
+.challenge button.hit { background: #c0f1d7; color: #15583d; box-shadow: 0 3px #89c4aa; }
+.challenge button.miss { background: #ffd5d4; color: #952f36; box-shadow: 0 3px #d49497; }
+.explain { margin-top: 20px; border-top: 1px dashed #eadcc7; }
+.explain button { margin-top: 8px; }
+.world {
+  position: relative; max-width: 600px; aspect-ratio: 2; margin: 0 auto;
+  background: #d3f0ff; border-radius: 18px;
+}
+.world button {
+  position: absolute; transform: translate(-50%, -50%); font-size: 17px; padding: 0 7px;
+  min-width: 42px; height: 42px; border-radius: 24px; background: #854333; box-shadow: 0 2px #752f27;
+}
+.world button:hover:not(:disabled) { background: #b02654; }
+.world button:disabled { font-size: 14px; background: #fff; color: #2a4858; opacity: 1; box-shadow: none; height: 28px; }
+.world button:disabled.hit { background: #15583d; color: white; }
+.world button:disabled.miss { background: #b83850; color: white; }
+@media (max-width: 820px) {
+  .subject-list { padding: 26px 14px; }
+  .subject-list button { gap: 8px; }
+  nav button { padding-inline: 15px; }
+  .growth > div { padding: 22px; }
+}
+@media (max-width: 680px) {
+  .campus { margin: auto; }
+  .mast { padding: 8px 2px 16px; font-size: 13px; }
+  .mast h1 { letter-spacing: 0; font-size: 22px; }
+  .coin { padding: 4px 8px; }
+  nav { justify-content: center; gap: 3px; padding: 0; }
+  nav button { font-size: 14px; padding: 11px 6px; border-radius: 10px 10px 0 0; }
+  nav small { position: absolute; top: -10px; right: -3px; font-size: 11px; }
+  .paper.home, .growth { display: block; }
+  .subject-list { display: grid; grid-template-columns: repeat(3, 1fr); padding: 13px 10px; border: none; border-bottom: 2px dashed #eadcc7; gap: 4px; }
+  .subject-list button { font-size: 16px; padding: 6px 3px; justify-content: center; gap: 6px; margin: 0; min-height: 46px; }
+  .subject-list span { font-size: 16px; width: 30px; height: 30px; border-radius: 9px; }
+  .subject-list h2, .subject-list small { display: none; }
+  .lesson { padding: 14px 3% 22px; }
+  .lesson img { width: 155px; }
+  .lesson h2, .page h2 { font-size: 21px; }
+  .lesson p { font-size: 14px; margin-bottom: 14px; }
+  .picker button { font-size: 14px; padding: 10px; }
+  .picker { font-size: 14px; }
+  .limits button { padding-inline: 8px; }
+  .growth > div:first-child { border-radius: 20px 20px 0 0; }
+  .page:not(.growth) { padding: 22px 5%; }
+  .page h3, .page p, .page select, .page button, .history, .group { font-size: 15px; }
+  .history summary small { margin: 6px 0 0; }
+  .page button { padding-inline: 12px; }
+  .practice .bunny { display: none; }
+  .practice header { min-height: 74px; padding-inline: 4px; }
+  .practice .title { max-width: 53%; }
+  .practice header .link { font-size: 14px; }
+  .practice .best { margin-left: 4%; }
+  .practice .metric { white-space: nowrap; }
+  .options { flex-direction: column; }
+  .challenge h3 { font-size: 20px; margin: 18px auto; }
+  .challenge p { font-size: 15px; }
+  .world { margin-inline: -2%; }
+  .world button { height: 34px; min-width: 34px; font-size: 14px; }
+  .world button:disabled { height: 20px; font-size: 11px; min-width: 20px; padding: 0 4px; }
+  .question:has(input[maxlength="3"]) { font-size: 23px; }
+  .result p { font-size: 17px; }
+  .actions { gap: 10px; }
+  .actions button { padding-inline: 15px; }
+}
+@media (max-height: 660px) and (min-width: 681px) {
+  .mast { padding-bottom: 8px; }
+  .mast h1 { font-size: 26px; }
+  .subject-list { padding-block: 18px; }
+  .subject-list button { min-height: 48px; padding-block: 4px; }
+  .lesson { padding: 10px; }
+  .lesson img { width: 127px; }
+  .lesson h2 { font-size: 23px; }
+  .lesson p { margin-block: 6px 10px; }
+  .begin { margin-top: 4px; }
+}

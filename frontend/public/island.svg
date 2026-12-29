@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <path id="cloud" fill="#fffefa" d="M0 65Q-8 35 36 32C51 -13 111 -11 128 30Q170 16 185 48Q215 45 216 65Z"/>
+    <g id="palm">
+      <path d="M0 0Q16 -57 -9 -109" fill="none" stroke="#ac755a" stroke-width="13" stroke-linecap="round"/>
+      <path d="M-9 -105Q-81 -146 -91 -78Q-60 -96 -9 -105Q-66 -95 -49 -42Q-39 -72 -9 -105Q37 -93 49 -52Q67 -97 0 -108Q42 -120 74 -95Q65 -150 -8 -113Q-24 -177 -66 -153Q-37 -141 -9 -105" fill="#52b998"/>
+      <path d="M-8 -106Q-2 -163 46 -151Q20 -132 -8 -106" fill="#81cea3"/>
+      <circle cx="-15" cy="-96" r="9" fill="#b8784c"/><circle cx="0" cy="-99" r="9" fill="#d99653"/>
+    </g>
+    <path id="wave" d="M0 0q10 8 20 0t20 0" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".68"/>
+  </defs>
+  <path fill="#daf3ff" d="M0 0H1440V900H0Z"/>
+  <circle fill="#ffeca9" cx="1295" cy="143" r="64"/>
+  <use href="#cloud" x="-55" y="110"/><use href="#cloud" x="1210" y="150"/>
+  <use href="#cloud" transform="translate(765 42) scale(.58)"/>
+  <path d="M137 260q9 -8 19 2q3 -13 15 -13M192 220q9 -7 16 1q5 -11 14 -11" fill="none" stroke="#7abacd" stroke-width="4" stroke-linecap="round"/>
+  <path fill="#b1e6df" d="M0 510Q96 416 153 467Q248 374 376 502H1170Q1289 414 1350 460Q1412 405 1440 410V550H0"/>
+  <path fill="#97e1e6" d="M0 509Q60 495 151 510T443 505T850 503T1282 502T1440 506V900H0Z"/>
+  <path fill="#80d7dd" d="M0 673Q190 610 443 687T907 687T1440 652V900H0Z"/>
+  <path fill="#ffe3a5" d="M-10 577Q88 531 190 603Q106 628 -10 608Z"/>
+  <use href="#palm" x="75" y="575"/>
+  <use href="#palm" transform="translate(37 581) scale(-.68 .68)"/>
+  <path fill="#85cf97" d="M0 580V551Q14 528 34 557Q48 522 78 553Q116 532 127 580Z"/>
+  <path fill="#fff9ed" d="M1309 568L1309 478L1240 568Z M1320 568V504L1365 568Z"/>
+  <path fill="#ec7e77" d="M1309 473V450L1270 463Z M1237 576H1373L1352 600H1260Z"/>
+  <use href="#wave" x="36" y="701"/><use href="#wave" x="190" y="830"/><use href="#wave" x="1337" y="725"/><use href="#wave" x="1295" y="614"/><use href="#wave" x="1136" y="796"/>
+  <path fill="#ffe8be" d="M0 792Q206 871 522 853T1066 864Q1229 886 1440 796V900H0Z"/>
+  <path fill="#68c4a4" d="M0 900V773Q43 783 67 850Q82 798 107 819Q130 837 96 874Q179 859 193 900ZM1440 900V779Q1385 813 1381 864Q1354 803 1324 838Q1314 853 1332 875Q1277 862 1251 900Z"/>
+</svg>
