@@ -145,7 +145,7 @@ export function App() {
     : undefined
   return <main className="practice">
     <header>
-      <img className="bunny" src="/bunny.png" alt="" />
+      <img className="bunny" src="./bunny.png" alt="" />
       <div className="title">
         <button className="link" disabled={isSaving} onClick={() => go(page)}>‹ 返回{page}</button>
         <h1>{stage === undefined ? course.title : trail[stage].name}</h1>
@@ -165,7 +165,7 @@ export function App() {
         <p role="alert">没保存成功，请检查本机空间。<button className="link" onClick={() => save(unsaved)}>重试保存</button></p> :
         <p className="reward">{isRecord && '刷新最佳用时！'}{result.score === 100 && !isRecord && '全部答对啦！'}★ +{result.stars}</p>}
       {promotion && <p className="promotion">{promotion[2]} 小兔升级啦！现在是{promotion[1]}。</p>}
-      {result.mistakes.length > 0 ? <Answers items={result.mistakes} /> : <img src="/bunny.png" alt="" />}
+      {result.mistakes.length > 0 ? <Answers items={result.mistakes} /> : <img src="./bunny.png" alt="" />}
       <div className="actions">
         {result.mistakes.length > 0 && <button disabled={isSaving}
           onClick={() => start(course, result.mistakes.map(item => item.key))}>再练错题</button>}

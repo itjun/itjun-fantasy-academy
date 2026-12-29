@@ -2,6 +2,10 @@
 
 奇幻学园是一款单机儿童学习应用。题库随应用安装，断网也能答题、计分和查看学习记录。无需账号，学习档案只保存在本机。检查和下载新版本时会连接 GitHub，不上传学习档案。
 
+[打开网页版](https://itjun.github.io/itjun-fantasy-academy/) ｜ [下载桌面版](https://github.com/itjun/itjun-fantasy-academy/releases/latest)
+
+网页版的学习记录保存在当前浏览器里，清除网站数据前请先导出档案。和桌面版之间可以通过「同步」手动导入、导出。
+
 ## 从哪儿开始
 
 - **闯关**。从贝壳湾出发，走到星光岛。每关 60 分过关，80 分两星，满分三星。重玩只保留最高星级。自由练习和错题重练不改变航线进度。
@@ -69,6 +73,8 @@ go test ./...
 在 Mac 上可用 `--target windows --package` 或 `--target linux --package` 交叉打包。Linux 交叉构建使用 Wails purego，生成 deb 还需要 dpkg-deb。正式发布时，Windows 和 Linux 使用原生构建，macOS 在 Intel Mac 上交叉编译并检查 DMG 内的程序为 arm64。只调试界面时，先执行 `npm --prefix frontend ci`、`npm --prefix frontend run build`，再运行 `go run .`。这种临时构建不启用自动更新。
 
 ## 发布维护
+
+- 推送到 main 的前端改动会触发 GitHub Pages 工作流。用 `npm --prefix frontend run build:pages` 在本地生成 `frontend/dist-pages/`。网页版使用桌面版下载链接，不调用本机更新服务。
 
 - 构建脚本优先使用 `--version vX.Y.Z`，否则取最近的版本标签。首次无标签时取 frontend/package.json 的版本号。最低支持版本由 [发布策略](release/update-policy.json) 控制，调高前要确认旧版用户可以更新。
 - 仓库只保存 [Ed25519 公钥](internal/updater/pubkey.go)。私钥在发布者本机的 `~/.config/itjun-fantasy-academy-release/update_sign.key`，需单独备份。仓库 Actions Secret `UPDATE_SIGN_KEY` 应与该公钥匹配。更换公钥会影响旧客户端验签。

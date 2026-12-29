@@ -19,7 +19,7 @@ export function Mistakes({ reports, retry }: JournalProps) {
   const groups = [...pending(reports)]
   return <section className="paper page">
     <h2>错题本</h2>
-    {!groups.length && <div className="empty"><img src="/bunny.png" alt="" /><p>暂时没有需要重练的题。</p></div>}
+    {!groups.length && <div className="empty"><img src="./bunny.png" alt="" /><p>暂时没有需要重练的题。</p></div>}
     {groups.map(([course, items]) => {
       const batch = [...items.values()].slice(0, 'mode' in course ? 10 : 5)
       return <div key={course.id} className="group">

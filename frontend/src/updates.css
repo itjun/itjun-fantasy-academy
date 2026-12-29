@@ -1,6 +1,7 @@
 .mast { flex-wrap: wrap; }
 .mast > h1 { margin-right: auto; }
 .mast .check-version { margin-left: 12px; }
+.mast a.check-version { color: #155e82; font-size: 16px; text-underline-offset: 3px; }
 .updates {
   width: min(460px, 94vw); padding: 20px 24px 24px; font-weight: 400;
   background: #fffef9; color: #35455e; border: 3px solid #ebc998; border-radius: 22px;

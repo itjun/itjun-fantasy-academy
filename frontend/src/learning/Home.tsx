@@ -30,7 +30,7 @@ export function Home({ initial, reports, start }: { initial: Course, reports: Re
       })}
     </div>
     <div className="lesson">
-      <img src="/bunny.png" alt="" />
+      <img src="./bunny.png" alt="" />
       <h2>{selected.title}</h2>
       <p>{taglines[count]}</p>
       {'mode' in selected ? <>

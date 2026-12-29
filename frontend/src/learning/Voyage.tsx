@@ -32,7 +32,7 @@ export function Trail({ reports, enter }: { reports: Report[], enter: (index: nu
       })}
     </div>
     <div className="departure">
-      <img src="/bunny.png" alt="小兔" />
+      <img src="./bunny.png" alt="小兔" />
       <div>
         <h3>第 {current + 1} 关　{stage.name}</h3>
         <p>{description}</p>

@@ -42,7 +42,7 @@ function NumberAnswer({ choose }: { choose: (value: string) => void }) {
 
 function World({ answer, value, choose }: { answer: string, value: string, choose: (name: string) => void }) {
   return <div className="world" aria-label="世界陆地示意图">
-    <img src="/world.svg" alt="世界陆地轮廓" />
+    <img src="./world.svg" alt="世界陆地轮廓" />
     {continents.map(({ name, lon, lat }, i) => <button key={name}
       style={{ left: (lon + 180) / 3.6 + '%', top: (90 - lat) / 1.8 + '%' }}
       disabled={!!value}
