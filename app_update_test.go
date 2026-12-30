@@ -5,6 +5,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -16,6 +17,34 @@ import (
 
 	"github.com/itjun/itjun-fantasy-academy/internal/updater"
 )
+
+func TestRestartApp(t *testing.T) {
+	attempts := 0
+	c := &AppUpdate{restart: func() error {
+		attempts++
+		if attempts == 1 {
+			return errors.New("启动失败")
+		}
+		return nil
+	}}
+	for _, status := range []string{updateDownloading, updateInstalling} {
+		c.state.Status = status
+		if c.RestartApp() == nil || attempts != 0 {
+			t.Fatalf("%s 期间不能手动重启", status)
+		}
+	}
+	c.state.Status = updateIdle
+	if c.RestartApp() == nil || c.RestartApp() != nil || attempts != 2 {
+		t.Fatal("重启失败后应能重试")
+	}
+	if c.RestartApp() == nil || attempts != 2 {
+		t.Fatal("正在重启时不能重复重启")
+	}
+	c.state.Enabled = true
+	if err := c.StartUpdate(); err == nil || err.Error() != "正在重启奇幻学园" {
+		t.Fatalf("正在重启时不能开始更新：%v", err)
+	}
+}
 
 func TestUpdateHistoryShowsAllMissedReleases(t *testing.T) {
 	m := &updater.Manifest{

@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"embed"
+	"errors"
 	"log"
 	"os"
 	"os/exec"
@@ -72,7 +73,10 @@ func restart() error {
 		cmd.Env = append(os.Environ(), "ACADEMY_RESTARTED=1")
 	case "darwin":
 		bundle := filepath.Clean(filepath.Join(exe, "..", "..", ".."))
-		cmd = exec.Command("/bin/sh", "-c", `sleep 1; exec /usr/bin/open "$1"`, "restart", bundle)
+		if filepath.Ext(bundle) != ".app" {
+			return errors.New("请从应用程序包启动奇幻学园后再重启")
+		}
+		cmd = exec.Command("/bin/sh", "-c", `sleep 1; exec /usr/bin/open -n "$1"`, "restart", bundle)
 	default:
 		cmd = exec.Command("/bin/sh", "-c", `sleep 1; exec "$1"`, "restart", exe)
 	}

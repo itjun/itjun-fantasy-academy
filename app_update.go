@@ -93,12 +93,13 @@ type AppUpdate struct {
 	client  *updater.Client
 	current string // 可比较的当前版本（开发构建为基础 tag）
 
-	mu       sync.Mutex
-	prefs    updatePrefs
-	state    UpdateState
-	manifest *updater.Manifest
-	cancel   context.CancelFunc
-	started  bool
+	mu           sync.Mutex
+	prefs        updatePrefs
+	state        UpdateState
+	manifest     *updater.Manifest
+	cancel       context.CancelFunc
+	started      bool
+	isRestarting bool
 
 	lastAttempt time.Time // 最近一次检查尝试（含失败），poke 节流用
 }
@@ -369,9 +370,32 @@ func (c *AppUpdate) GetUpdateState() UpdateState {
 	return c.state
 }
 
+// RestartApp 手动重启与安装更新共用重启入口，不能同时启动两个新进程。
+func (c *AppUpdate) RestartApp() error {
+	c.mu.Lock()
+	if c.isRestarting || c.state.Status == updateDownloading || c.state.Status == updateInstalling {
+		c.mu.Unlock()
+		return errors.New("正在更新或重启，请稍候")
+	}
+	c.isRestarting = true
+	c.mu.Unlock()
+
+	if err := c.restart(); err != nil {
+		c.mu.Lock()
+		c.isRestarting = false
+		c.mu.Unlock()
+		return err
+	}
+	return nil
+}
+
 // StartUpdate 后台下载、校验、替换，成功后重启。
 func (c *AppUpdate) StartUpdate() error {
 	c.mu.Lock()
+	if c.isRestarting {
+		c.mu.Unlock()
+		return errors.New("正在重启奇幻学园")
+	}
 	if !c.state.Enabled {
 		c.mu.Unlock()
 		return errors.New(c.state.DisabledReason)
