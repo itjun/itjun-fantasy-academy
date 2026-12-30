@@ -5,11 +5,11 @@ export default defineConfig(({ mode }) => {
   const plugins = [react()]
   if (mode !== 'pages') return { plugins }
 
-  // 网页版部署在项目子目录，不加载依赖 Wails 的桌面更新服务。
+  // 网页版部署在项目子目录，不加载依赖 Wails 的窗口控件和更新服务。
   return {
     plugins,
     base: './',
     build: { outDir: 'dist-pages' },
-    resolve: { alias: { './Updates': '/src/WebDownload.tsx' } },
+    resolve: { alias: { './Desktop': '/src/WebDownload.tsx' } },
   }
 })

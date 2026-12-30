@@ -11,7 +11,7 @@ import { Answers, Growth, History, Mistakes } from './learning/Journal'
 import { Sync } from './learning/Sync'
 import { startRound, courseById, type Round, type Course } from './learning/courses'
 import { finish, grade, pending, progress, type Entry, type Report } from './learning/archive'
-import Updates from './Updates'
+import { Updates } from './Desktop'
 import { journal } from './learning/storage'
 
 const pages = ['闯关', '单科', '混合', '打字', '错题本', '成长册', '学习记录', '同步'] as const

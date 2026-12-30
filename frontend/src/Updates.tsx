@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Browser, Call, Events } from '@wailsio/runtime'
+import { Settings } from './Settings'
 
 type State = {
   enabled: boolean, disabledReason: string, current: string, latest: string
@@ -79,9 +80,8 @@ export default function Updates({ isSaving, isTyping }: { isSaving: boolean, isT
   }
 
   return <>
-    <button className="link check-version" disabled={isSaving || (!state && !error)} onClick={open}>
-      {state?.hasUpdate ? '发现新版' : '检查更新'}
-    </button>
+    <Settings isSaving={isSaving} version={state?.current} hasUpdate={state?.hasUpdate}
+      isLoading={!state && !error} checkUpdate={open} />
     <dialog className="updates" ref={dialog} aria-labelledby="update-title"
       onCancel={event => { if (isBlocked || isPending) event.preventDefault() }}>
       <div className="update-title">

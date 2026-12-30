@@ -2,6 +2,8 @@
   font-family: "Microsoft YaHei UI", "PingFang SC", sans-serif;
   color: #35455e;
   background: #daf3ff;
+  --island-size: 100% 100%;
+  --island-background: url('/island.svg') center / var(--island-size) no-repeat;
   --berry: #ca4167;
   --line: #e5e5dd;
 }
@@ -9,7 +11,7 @@
 body { margin: 0; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
-  background: url('/island.svg') center / 100% 100% no-repeat;
+  background: var(--island-background);
 }
 #root { min-height: 100svh; display: flex; padding: 18px 0 28px; }
 main { width: min(850px, 92%); margin: auto; }
@@ -100,7 +102,7 @@ b { color: #20715b; }
   button { padding: 10px 30px; }
 }
 @media (max-width: 680px) {
-  body::before { background-size: cover; }
+  :root { --island-size: cover; }
   #root { padding-top: 10px; }
   main { width: min(94%, 460px); }
   header { padding-right: 1%; }

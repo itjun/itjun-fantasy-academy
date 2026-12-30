@@ -1,6 +1,5 @@
 .mast { flex-wrap: wrap; }
 .mast > h1 { margin-right: auto; }
-.mast .check-version { margin-left: 12px; }
 .web-links { display: flex; gap: 16px; margin-left: 20px; }
 .web-links a { color: #155e82; text-underline-offset: 3px; }
 @media (max-width: 500px) {

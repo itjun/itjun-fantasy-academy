@@ -50,6 +50,9 @@ func main() {
 		Title: "奇幻学园",
 		Width: 1100, Height: 820,
 		MinWidth: 380, MinHeight: 560,
+		// macOS 隐藏标题栏并保留原生红黄绿按钮。
+		Frameless:        runtime.GOOS != "darwin",
+		Mac:              application.MacWindow{TitleBar: application.MacTitleBarHidden},
 		BackgroundColour: application.NewRGB(218, 243, 255),
 		URL:              "/",
 		KeyBindings: map[string]func(application.Window){
