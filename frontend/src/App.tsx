@@ -3,6 +3,7 @@ import { Seaside } from './art/Seaside'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatTime, isNewRecord, loadRecord } from './records'
 import { Practice } from './subjects/math/Practice'
+import { Pinyin } from './subjects/pinyin/Pinyin'
 import { Typing } from './subjects/typing/Typing'
 import { Quiz } from './learning/Quiz'
 import { BookMarked, Sprout, History as HistoryIcon, RefreshCw } from 'lucide-react'
@@ -18,7 +19,7 @@ import { finish, grade, pending, progress, type Entry, type Report } from './lea
 import { Updates } from './Desktop'
 import { journal } from './learning/storage'
 
-const activities = { 闯关: 'flag', 单科: 'book', 混合: 'books', 打字: 'keyboard' } as const
+const activities = { 闯关: 'flag', 单科: 'book', 混合: 'books', 拼音: 'mic', 打字: 'keyboard' } as const
 const tools = { 错题本: BookMarked, 成长册: Sprout, 学习记录: HistoryIcon, 同步: RefreshCw }
 type Page = '学园' | keyof typeof activities | keyof typeof tools
 
@@ -147,7 +148,7 @@ export function App() {
   const home = () => go('学园')
   if (!round) return <main className="study">
     <Updates isSaving={isSaving} isPracticing/>
-    {page === '打字' ? <Typing back={home}/> : <>
+    {page === '拼音' ? <Pinyin back={home}/> : page === '打字' ? <Typing back={home}/> : <>
       <StudyBar back={home} title={page} isSaving={isSaving}/>
       <div className="module">
         {page === '闯关' && <Trail reports={reports} enter={enter} />}

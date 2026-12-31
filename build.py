@@ -130,6 +130,7 @@ def build(target, version, cli):
     info = dict(CFBundlePackageType="APPL", CFBundleIdentifier=IDENTIFIER, CFBundleName="奇幻学园",
                 CFBundleDisplayName="奇幻学园", CFBundleExecutable=APP, CFBundleIconFile="icons",
                 CFBundleVersion=number, CFBundleShortVersionString=number,
+                NSMicrophoneUsageDescription="点小话筒时录下拼音跟读，供本机比对和回放。录音不会上传。",
                 LSMinimumSystemVersion="13.0", NSHighResolutionCapable=True)
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     run("codesign", "--force", "--sign", "-", bundle)
