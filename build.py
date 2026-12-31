@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""奇幻学园桌面版构建、打包和本机安装。默认只构建，不终止正在答题的进程。"""
+"""奇幻学园桌面版构建、打包和本机安装。默认关闭旧版，构建、安装并启动本机应用。"""
 import argparse
 import hashlib
 import json
@@ -7,11 +7,13 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import signal
 import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
@@ -194,6 +196,52 @@ def package(target, binary, version):
         package_linux(binary, version)
 
 
+def running_pids():
+    if HOST == "darwin":
+        app = Path(APP + ".app") / "Contents/MacOS" / APP
+        paths = {str(BIN / APP), str(BIN / app), str(Path("/Applications") / app)}
+        rows = output("ps", "-ww", "-U", str(os.getuid()), "-o", "pid=,comm=")
+        for row in rows.splitlines():
+            pid, path = row.split(None, 1)
+            if path in paths:
+                yield int(pid)
+        return
+
+    # Linux 的进程名可能被截断，直接核对可执行文件。
+    paths = {BIN / APP, Path.home() / ".local/bin" / APP}
+    for exe in Path("/proc").glob("[0-9]*/exe"):
+        try:
+            if exe.parent.stat().st_uid == os.getuid() and exe.readlink() in paths:
+                yield int(exe.parent.name)
+        except (FileNotFoundError, PermissionError):
+            continue
+
+
+def stop_running():
+    print("==> 关闭奇幻学园旧进程", flush=True)
+    if HOST == "windows":
+        run("powershell", "-NoProfile", "-Command", """
+            $ErrorActionPreference='Stop'
+            Get-Process | Where-Object { $_.Path -eq $env:ACADEMY_EXE } | ForEach-Object {
+                $_.Kill()
+                if (-not $_.WaitForExit(5000)) { throw 'Failed to stop ' + $_.Id }
+            }
+        """, env=dict(os.environ, ACADEMY_EXE=str(BIN / (APP + ".exe"))))
+        return
+
+    for pid in running_pids():
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            continue
+        print(f"已关闭旧进程 {pid}")
+    deadline = time.monotonic() + 5
+    while any(running_pids()):
+        if time.monotonic() >= deadline:
+            sys.exit("旧进程没有退出，已停止构建")
+        time.sleep(0.1)
+
+
 def install(binary):
     if HOST == "linux":
         return linux_files(binary, Path.home() / ".local", local=True)
@@ -233,11 +281,22 @@ def main():
     parser.add_argument("--version", help="发布版本，如 v0.1.0")
     parser.add_argument("--full", action="store_true", help="重新安装锁定依赖并构建")
     parser.add_argument("--package", action="store_true", help="同时生成发布包")
-    parser.add_argument("--install", action="store_true", help="安装到本机，请先退出旧版")
+    parser.add_argument("--build-only", action="store_true", help="只构建，不关闭旧版、安装或启动")
+    parser.add_argument("--install", action="store_true", help="关闭旧版并安装到本机")
     parser.add_argument("--launch", action="store_true", help="构建后启动")
     args = parser.parse_args()
+    if args.build_only and (args.install or args.launch):
+        parser.error("--build-only 不能与 --install 或 --launch 同用")
+    # 发布打包和跨平台构建不隐式部署。显式指定安装或启动时保留原有用法。
+    if args.target == HOST and not (args.build_only or args.package or args.install or args.launch):
+        args.install = args.launch = True
     if not HOST or (args.target != HOST and (args.install or args.launch or args.target == "darwin")):
         parser.error("当前系统不支持该操作")
+    version_pattern = r"v[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-zA-Z.-]+)?"
+    if args.version is not None and not re.fullmatch(version_pattern, args.version):
+        parser.error("版本号必须为 vX.Y.Z 或 vX.Y.Z-rc.1")
+    if args.install or args.launch:
+        stop_running()
     BIN.mkdir(exist_ok=True)
     pkg = frontend(args.full or os.getenv("FULL") == "1")
     version = args.version
@@ -245,15 +304,17 @@ def main():
         tag = subprocess.run(["git", "describe", "--tags", "--match", "v[0-9]*", "--abbrev=0"],
                              capture_output=True, text=True)
         version = tag.stdout.strip() or "v" + pkg["version"]
-    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-zA-Z.-]+)?", version):
+    if not re.fullmatch(version_pattern, version):
         parser.error("版本号必须为 vX.Y.Z 或 vX.Y.Z-rc.1")
     cli = wails(pkg["dependencies"]["@wailsio/runtime"])
     binary = build(args.target, version, cli)
     if args.package:
         package(args.target, binary, version)
     if args.install:
+        print("==> 安装奇幻学园", flush=True)
         binary = install(binary)
     if args.launch:
+        print(f"==> 启动 {binary}", flush=True)
         if HOST == "darwin":
             run("open", binary)
         else:

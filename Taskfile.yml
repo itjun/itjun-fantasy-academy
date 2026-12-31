@@ -6,7 +6,7 @@ vars:
 tasks:
   build:
     desc: 构建当前系统的桌面应用
-    cmds: ['{{.PYTHON}} build.py {{.CLI_ARGS}}']
+    cmds: ['{{.PYTHON}} build.py --build-only {{.CLI_ARGS}}']
   package:
     desc: 生成当前系统的发布包
     cmds: ['{{.PYTHON}} build.py --package {{.CLI_ARGS}}']

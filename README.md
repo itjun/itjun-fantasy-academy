@@ -71,16 +71,19 @@
 
 使用 Go 1.27.5、Node.js 26 LTS（见 `.node-version`）、npm 11 和 Python 3.10+。Wails 与前端运行时锁定为 3.2.0。React 19、TypeScript 7 和 Vite 8 构建应用内嵌界面。无需启动服务器。
 
-macOS 需要 Xcode Command Line Tools。Ubuntu 24.04 需要 `build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libx11-dev`。Windows 将下列命令中的 `python3` 换为 `python`。
+macOS 需要 Xcode Command Line Tools。Ubuntu 24.04 需要 `build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev libx11-dev`。
 
 ```sh
-python3 build.py                   # 只构建，产物在 bin/
-python3 build.py --launch          # 构建并启动
-python3 build.py --package         # 构建并打包
-python3 build.py --install --launch  # 请先退出旧版，再安装并启动
+python build.py                    # 关闭旧版，构建、安装并启动本机应用
+python build.py --build-only       # 只构建，产物在 bin/
+python build.py --launch           # 关闭旧版，构建并从 bin/ 启动
+python build.py --package          # 构建并打包，不安装
+python build.py --install          # 关闭旧版，构建并安装，不启动
 npm --prefix frontend test
 go test ./...
 ```
+
+默认构建会强制关闭本项目的旧进程，未交卷的答案会丢失。需要保留当前练习时用 `--build-only`。如果系统只有 `python3`，用它替换 `python`。
 
 脚本按 lockfile 安装依赖，在 `bin/tools` 单独准备与 go.mod 匹配的 Wails CLI。加 `--full` 强制重新安装前端依赖。安装目标分别为 macOS 的 /Applications、Linux 的 ~/.local 和 Windows 的开始菜单快捷方式（指向 bin 中的 exe）。也可用 Task 的 `build`、`run`、`package`、`install`、`test` 任务。
 
