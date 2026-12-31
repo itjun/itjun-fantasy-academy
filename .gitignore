@@ -2,6 +2,7 @@
 /frontend/node_modules/
 /frontend/dist/
 /frontend/dist-pages/
+/frontend/speech/
 *.log
 .DS_Store
 

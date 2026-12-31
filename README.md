@@ -20,12 +20,14 @@
 | --- | --- |
 | 数学 | 10、20、30、50、100 以内加减法，20 起可单练进退位，另有乘法口诀、整除和四则混合 |
 | 语文 | 识字、词语、古诗接龙 |
-| 英语 | 看英文选中文、看中文选英文。播放读音需要设备已安装本地英语语音 |
+| 英语 | 看英文选中文、看中文选英文。点「听读音」听英语，点「听中文」听普通话。答题前只能听题面，答题后两种都能听 |
 | 地理 | 七大洲定位、地标归属。点击地图上的位置作答 |
 | 历史 | 时间排序、历史人物。排序点错了可以撤回 |
 | 科学 | 动植物、太空探索 |
 
 口算一次显示一道题，答对自动跳题。可以点「上一题」「下一题」回看或跳过，也可以用方向键、WASD 或 Tab 换题。满分会自动交卷，按 Enter 或点「提交答案」也能交卷。漏题会定位到第一道没填的题。交卷后显示分数和用时。混合练习中的口算题输入数字后点「确定」。桌面端按 F11 切换全屏。
+
+英语练习的 24 组中英文读音随应用提供。macOS、Windows 和 Linux 桌面版还内置了 [MeloTTS 中英双语模型](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/vits.html#vits-melo-tts-zh-en-chinese-english-1-speaker) 和 ONNX Runtime Web。没有预存读音时，在本机根据发音词典合成。无需联网或安装系统语音包。网页版只加载预存读音。
 
 ## 陪孩子练拼音
 
@@ -84,6 +86,8 @@ go test ./...
 ```
 
 默认构建会强制关闭本项目的旧进程，未交卷的答案会丢失。需要保留当前练习时用 `--build-only`。如果系统只有 `python3`，用它替换 `python`。
+
+首次构建桌面版时，`frontend/prepare_speech.py` 使用 curl 下载约 167 MB 的双语模型压缩包和许可文件，校验 SHA-256 后缓存在 `bin/speech/`。前端把模型和词典复制到 `frontend/dist/speech/`，Go 将它们连同推理引擎嵌入可执行文件。新增英语单词时请检查 `lexicon.txt` 是否收录了单词，未收录的复合词可在 `frontend/src/speech/lexicon.ts` 补充发音。
 
 脚本按 lockfile 安装依赖，在 `bin/tools` 单独准备与 go.mod 匹配的 Wails CLI。加 `--full` 强制重新安装前端依赖。安装目标分别为 macOS 的 /Applications、Linux 的 ~/.local 和 Windows 的开始菜单快捷方式（指向 bin 中的 exe）。也可用 Task 的 `build`、`run`、`package`、`install`、`test` 任务。
 

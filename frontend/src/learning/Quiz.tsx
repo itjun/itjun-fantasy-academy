@@ -1,30 +1,42 @@
 import { Picture } from '../art/Picture'
 import { useEffect, useRef, useState } from 'react'
 import { continents, type Card } from '../subjects/bank'
+import { WordPlayer } from '../subjects/english/WordPlayer'
+import voiceUrl from '../subjects/english/voice.mp3'
 import { lookup, shuffled, sourceOf, type Round } from './courses'
 import { Step } from './Study'
 
-function Pronounce({ word }: { word: string }) {
+const loadVoice = import.meta.env.MODE === 'pages' ? undefined : async (signal: AbortSignal) => {
+  const speech = await import('../speech/offline')
+  return speech.loadVoice(signal)
+}
+
+function Pronounce({ english, chinese, player }: { english?: string, chinese?: string, player: WordPlayer }) {
   const [message, setMessage] = useState('')
-  useEffect(() => () => window.speechSynthesis?.cancel(), [])
-  function speak() {
-    const voice = window.speechSynthesis?.getVoices().find(v => v.localService && v.lang.startsWith('en'))
-    if (!voice) {
-      setMessage('设备上没有可用的本地英语语音。')
-      return
-    }
-    const utterance = new SpeechSynthesisUtterance(word)
-    utterance.voice = voice
-    utterance.rate = 0.8
-    utterance.onerror = e => {
-      if (!['canceled', 'interrupted'].includes(e.error)) setMessage('这次没能播放读音。')
-    }
-    window.speechSynthesis.cancel()
-    window.speechSynthesis.speak(utterance)
+  const current = useRef(0)
+  useEffect(() => () => {
+    current.current++
+    player.stop()
+  }, [player])
+
+  async function speak(text: string) {
+    const id = ++current.current
     setMessage('')
+    const timer = window.setTimeout(() => {
+      if (current.current === id) setMessage('准备读音…')
+    }, 300)
+    try {
+      await player.play(text)
+      if (current.current === id) setMessage('')
+    } catch {
+      if (current.current === id) setMessage('没能播放读音，请再试一次。')
+    } finally {
+      window.clearTimeout(timer)
+    }
   }
   return <div className="sound">
-    <button className="link" onClick={speak}>听读音</button>
+    {english && <button className="link" onClick={() => speak(english)}>听读音</button>}
+    {chinese && <button className="link" onClick={() => speak(chinese)}>听中文</button>}
     <small role="status">{message}</small>
   </div>
 }
@@ -53,7 +65,7 @@ function World({ answer, value, choose }: { answer: string, value: string, choos
   </div>
 }
 
-function Challenge({ card, isLast, next }: { card: Card, isLast: boolean, next: (answer: string) => void }) {
+function Challenge({ card, player, isLast, next }: { card: Card, player: WordPlayer, isLast: boolean, next: (answer: string) => void }) {
   const [options] = useState(() => {
     const order = shuffled(card.options)
     if (card.kind === 'order' && order.join(' → ') === card.answer) order.reverse()
@@ -71,7 +83,9 @@ function Challenge({ card, isLast, next }: { card: Card, isLast: boolean, next: 
 
   return <div className="challenge">
     <h3 ref={heading} tabIndex={-1} lang={card.word === card.prompt ? 'en' : 'zh-CN'}>{card.prompt}</h3>
-    {card.word && (card.prompt === card.word || value) && <Pronounce word={card.word} />}
+    {card.word && <Pronounce player={player}
+      english={card.prompt === card.word || value ? card.word : undefined}
+      chinese={card.prompt !== card.word || value ? card.meaning : undefined} />}
     {card.kind === 'number' && !value && <NumberAnswer choose={setValue} />}
     {card.kind === 'map' && <World answer={card.answer} value={value} choose={setValue} />}
     {(card.kind === 'choice' || isOrder) &&
@@ -100,6 +114,8 @@ function Challenge({ card, isLast, next }: { card: Card, isLast: boolean, next: 
 
 export function Quiz({ round, onFinish }: { round: Round, onFinish: (values: string[]) => void }) {
   const [answers, setAnswers] = useState<string[]>([])
+  const [player] = useState(() => new WordPlayer(voiceUrl, loadVoice))
+  useEffect(() => () => player.close(), [player])
   const index = answers.length
   const key = round.keys[index]
   const card = lookup(round.course, key)
@@ -111,6 +127,6 @@ export function Quiz({ round, onFinish }: { round: Round, onFinish: (values: str
   }
   return <section className="exercise quiz" aria-label={lesson.subject + (round.isReview ? '重练' : '练习')}>
     <Step current={index + 1} total={round.keys.length}/>
-    <Challenge key={key} card={card} next={next} isLast={index === round.keys.length - 1} />
+    <Challenge key={key} card={card} player={player} next={next} isLast={index === round.keys.length - 1} />
   </section>
 }

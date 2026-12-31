@@ -6,6 +6,7 @@ export type Card = {
   note: string
   kind: 'choice' | 'map' | 'order' | 'number'
   word?: string
+  meaning?: string
 }
 
 // 编号随学习档案一起保存，题库增删时保留已有编号。
@@ -57,7 +58,7 @@ export function vocabulary(isReverse: boolean): Card[] {
   return words.map(([word, meaning], i) => {
     const options = [i, i + 3, i + 7].map(n => words[n % words.length][isReverse ? 0 : 1])
     return {
-      id: word, word, prompt: isReverse ? '“' + meaning + '”用英语怎么说？' : word,
+      id: word, word, meaning, prompt: isReverse ? '“' + meaning + '”用英语怎么说？' : word,
       options, answer: options[0], note: word + ' 的意思是“' + meaning + '”。', kind: 'choice',
     }
   })
