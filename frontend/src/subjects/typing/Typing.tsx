@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Volume2 } from 'lucide-react'
+import { Step, StudyBar, StudyOptions } from '../../learning/Study'
 import { drills, fingerFor, fingers, keyNames, newDrill, physicalKey, pressKey } from './keys'
 import { useGuidance } from './useGuidance'
 import './typing.css'
@@ -36,10 +38,11 @@ function Hands({ target }: { target?: string }) {
   </svg>
 }
 
-export function Typing() {
+export function Typing({ back }: { back: () => void }) {
+  const [isChoosing, setChoosing] = useState(false)
   const [round, setRound] = useState(() => newDrill(0))
   const [isGuided, setGuided] = useState(true)
-  const voice = useGuidance(round, isGuided)
+  const voice = useGuidance(round, isGuided, isChoosing)
   const { sequence, position, wrong, missed, index } = round
   const target = sequence[position]
   const isComplete = !target
@@ -59,43 +62,45 @@ export function Typing() {
     return () => window.removeEventListener('keydown', type)
   }, [isComplete])
 
-  return <section className="paper typing" aria-label="打字练习">
-    <div className="line typing-head">
-      <h2>打字练习</h2>
-      <button className="link repeat-voice" disabled={!voice.isEnabled} onClick={voice.repeat}>再听一次</button>
-      <div className="typing-progress" aria-hidden="true">
-        {sequence.map((_, i) => <span key={i} className={i < position ? 'found' : ''}/>)}
+  return <>
+    <StudyBar back={back} title={'打字练习　' + drills[index].name}>
+      <StudyOptions onOpen={() => setChoosing(true)} onClose={() => setChoosing(false)}>
+        <div className="picker" aria-label="键位范围">
+          {drills.map((drill, i) => <button key={drill.name} aria-pressed={index === i}
+            onClick={() => { if (index !== i) setRound(newDrill(i)) }}>{drill.name}</button>)}
+          <label><input type="checkbox" checked={isGuided} onChange={e => setGuided(e.target.checked)}/>键位提示</label>
+          <label><input type="checkbox" checked={voice.isEnabled} onChange={e => voice.toggle(e.target.checked)}/>语音引导</label>
+        </div>
+      </StudyOptions>
+    </StudyBar>
+    <section className="exercise typing" aria-label="打字练习">
+      <Step current={Math.min(position + 1, sequence.length)} total={sequence.length}/>
+      {voice.message && <p className="typing-notice" role="status">{voice.message}</p>}
+      <div className="typing-guide" role="status">
+        {target ? <>
+          <kbd className="typing-target" key={position}>{target}</kbd>
+          <div className="typing-instruction">
+            <h3>{hint ? '用' + fingerFor(target)?.name + '按 ' : '在键盘上找一找 '}{keyNames[target] ?? target}</h3>
+            {wrong ? <p className="retry-key">刚才按了 {keyNames[wrong] ?? wrong}，再试试！</p> :
+              <p>{index === 0 ? '摸摸 F 和 J 上的小凸起。' : '在电脑键盘上按下这个键。'}</p>}
+          </div>
+          <Hands target={hint}/>
+        </> : <>
+          <img src="./bunny.webp" alt=""/>
+          <div>
+            <h3>{missed.length ? '这一轮完成啦！' : '每个键都一次找对啦！'}</h3>
+            <p>{missed.length ? '下次留意 ' + [...new Set(missed)].join(' ') : '10 次全对！'}</p>
+          </div>
+          <div className="typing-again">
+            <button className={next ? 'secondary' : ''} onClick={() => setRound(newDrill(index, true))}>再练一次</button>
+            {next && <button onClick={() => setRound(newDrill(index + 1))}>下一组</button>}
+          </div>
+        </>}
       </div>
-      <span>已找到 {position} / {sequence.length}</span>
-    </div>
-    <div className="picker" aria-label="键位范围">
-      {drills.map((drill, i) => <button key={drill.name} aria-pressed={index === i}
-        onClick={() => { if (index !== i) setRound(newDrill(i)) }}>{drill.name}</button>)}
-      <label><input type="checkbox" checked={isGuided} onChange={e => setGuided(e.target.checked)}/>键位提示</label>
-      <label><input type="checkbox" checked={voice.isEnabled} onChange={e => voice.toggle(e.target.checked)}/>语音引导</label>
-    </div>
-    {voice.message && <p className="typing-notice" role="status">{voice.message}</p>}
-    <div className="typing-guide" role="status">
-      <img src="./bunny.png" alt=""/>
-      {target ? <>
-        <kbd className="typing-target" key={position}>{target}</kbd>
-        <div className="typing-instruction">
-          <h3>{hint ? '用' + fingerFor(target)?.name + '按 ' : '在键盘上找一找 '}{keyNames[target] ?? target}</h3>
-          {wrong ? <p className="retry-key">刚才按了 {keyNames[wrong] ?? wrong}，再试试！</p> :
-            <p>{index === 0 ? '摸摸 F 和 J 上的小凸起。' : '在电脑键盘上按下这个键。'}</p>}
-        </div>
-        <Hands target={hint}/>
-      </> : <>
-        <div>
-          <h3>{missed.length ? '这一轮完成啦！' : '每个键都一次找对啦！'}</h3>
-          <p>{missed.length ? '下次留意 ' + [...new Set(missed)].join(' ') : '10 次全对！'}</p>
-        </div>
-        <div className="typing-again">
-          <button className={next ? 'secondary' : ''} onClick={() => setRound(newDrill(index, true))}>再练一次</button>
-          {next && <button onClick={() => setRound(newDrill(index + 1))}>下一组</button>}
-        </div>
+      {!isComplete && <>
+        <Keyboard target={hint} wrong={wrong}/>
+        {voice.isEnabled && <button className="link repeat-voice" onClick={voice.repeat}><Volume2/>再听一次</button>}
       </>}
-    </div>
-    <Keyboard target={hint} wrong={wrong}/>
-  </section>
+    </section>
+  </>
 }

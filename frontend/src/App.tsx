@@ -1,11 +1,15 @@
+import { Picture } from './art/Picture'
+import { Seaside } from './art/Seaside'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { formatTime, isNewRecord, loadRecord } from './records'
 import { Practice } from './subjects/math/Practice'
 import { Typing } from './subjects/typing/Typing'
 import { Quiz } from './learning/Quiz'
-import { Clock, stages } from './learning/Widgets'
+import { BookMarked, Sprout, History as HistoryIcon, RefreshCw } from 'lucide-react'
+import { StudyBar } from './learning/Study'
+import { stages } from './learning/Widgets'
 import { Home, Mixer } from './learning/Home'
-import { Trail } from './learning/Voyage'
+import { Stars, Trail } from './learning/Voyage'
 import { trail, stageStars } from './learning/trail'
 import { Answers, Growth, History, Mistakes } from './learning/Journal'
 import { Sync } from './learning/Sync'
@@ -14,8 +18,9 @@ import { finish, grade, pending, progress, type Entry, type Report } from './lea
 import { Updates } from './Desktop'
 import { journal } from './learning/storage'
 
-const pages = ['闯关', '单科', '混合', '打字', '错题本', '成长册', '学习记录', '同步'] as const
-type Page = typeof pages[number]
+const activities = { 闯关: 'flag', 单科: 'book', 混合: 'books', 打字: 'keyboard' } as const
+const tools = { 错题本: BookMarked, 成长册: Sprout, 学习记录: HistoryIcon, 同步: RefreshCw }
+type Page = '学园' | keyof typeof activities | keyof typeof tools
 
 function bestFor(course: Course, reports: Report[]) {
   const old = 'mode' in course && course.mode === 'mix'
@@ -33,7 +38,7 @@ export function App() {
   const reports = useMemo(() => entries.map(grade), [entries])
   const [isLoading, setLoading] = useState(true)
   const [warning, setWarning] = useState('')
-  const [page, setPage] = useState<Page>('闯关')
+  const [page, setPage] = useState<Page>('学园')
   const [course, setCourse] = useState(() => courseById('mix30'))
   const [mix, setMix] = useState(() => courseById('multi:mix30,hanzi,words'))
   const [round, setRound] = useState<Round | null>(null)
@@ -119,25 +124,42 @@ export function App() {
 
   if (isLoading) return <main>正在打开学习档案…</main>
 
-  if (!round) return <main className="campus">
+  if (page === '学园') return <main className="campus">
+    <Seaside/>
     <header className="mast">
-      <h1><span aria-hidden="true">✦</span> 奇幻学园</h1>
-      <div>今天 {todayCount} 轮　<span className="coin">★ {stars}</span></div>
-      <Updates isSaving={isSaving} isTyping={page === '打字'} />
+      <h1><Picture name="star"/> 奇幻学园</h1>
+      <div className="tally">今天 {todayCount} 轮　<span className="coin"><Picture name="star"/> {stars} 星</span></div>
+      <Updates isSaving={isSaving} />
     </header>
-    <nav aria-label="学园导航">{pages.map(name => <button key={name} onClick={() => go(name)}
-      disabled={isSaving} aria-current={page === name ? 'page' : undefined}>
-      {name}{name === '错题本' && wrong > 0 && <small>{wrong}</small>}
-    </button>)}</nav>
+    <section className="lobby">
+      <img src="./bunny.webp" alt=""/>
+      <h2>今天学什么？</h2>
+      <nav aria-label="学园导航">{Object.entries(activities).map(([name, icon]) =>
+        <button key={name} onClick={() => go(name as Page)}><Picture name={icon}/>{name}</button>)}</nav>
+      <nav aria-label="学习档案">{Object.entries(tools).map(([name, Icon]) =>
+        <button className="link" key={name} onClick={() => go(name as Page)}><Icon/>{name}
+          {name === '错题本' && wrong > 0 && <small>{wrong}</small>}
+        </button>)}</nav>
+    </section>
     {warning && <p role="alert">{warning}</p>}
-    {page === '闯关' && <Trail reports={reports} enter={enter} />}
-    {page === '单科' && <Home initial={course} reports={reports} start={start} />}
-    {page === '混合' && <Mixer initial={mix} start={start} />}
-    {page === '打字' && <Typing />}
-    {page === '错题本' && <Mistakes reports={reports} retry={start} />}
-    {page === '成长册' && <Growth reports={reports} />}
-    {page === '学习记录' && <History reports={reports} retry={start} />}
-    {page === '同步' && <Sync entries={entries} persist={persist} />}
+  </main>
+
+  const home = () => go('学园')
+  if (!round) return <main className="study">
+    <Updates isSaving={isSaving} isPracticing/>
+    {page === '打字' ? <Typing back={home}/> : <>
+      <StudyBar back={home} title={page} isSaving={isSaving}/>
+      <div className="module">
+        {page === '闯关' && <Trail reports={reports} enter={enter} />}
+        {page === '单科' && <Home initial={course} reports={reports} start={start} />}
+        {page === '混合' && <Mixer initial={mix} start={start} />}
+        {page === '错题本' && <Mistakes reports={reports} retry={start} />}
+        {page === '成长册' && <Growth reports={reports} />}
+        {page === '学习记录' && <History reports={reports} retry={start} />}
+        {page === '同步' && <Sync entries={entries} persist={persist} />}
+        {warning && <p role="alert">{warning}</p>}
+      </div>
+    </>}
   </main>
 
   const stage = round.stage
@@ -145,29 +167,25 @@ export function App() {
   const promotion = result && !unsaved && !isSaving
     ? stages.find(([target]) => target > stars - result.stars && target <= stars)
     : undefined
-  return <main className="practice">
-    <header>
-      <img className="bunny" src="./bunny.png" alt="" />
-      <div className="title">
-        <button className="link" disabled={isSaving} onClick={() => go(page)}>‹ 返回{page}</button>
-        <h1>{stage === undefined ? course.title : trail[stage].name}</h1>
-      </div>
-      <div className="metric"><div>本轮用时<Clock start={round.start} elapsed={result?.elapsed}/></div></div>
-      <div className="metric best"><div>历史最佳<strong>{record.best === null ? '––:––' : formatTime(record.best)}</strong></div></div>
-    </header>
-    {result ? <section className="paper result" aria-live="polite">
+  return <main className="study">
+    <StudyBar back={() => go(page)} label={page} isSaving={isSaving}
+      title={stage === undefined ? course.title : trail[stage].name}/>
+    {result ? <section className="result" aria-live="polite">
       {stage !== undefined && <>
-        <div className="medals" aria-label={stageStars(result.score) + ' 星'}>{[1, 2, 3].map(n =>
-          <span key={n}>{n <= stageStars(result.score) ? '★' : '☆'}</span>)}</div>
+        <div className="medals">
+          {isPassed && <span className="landmark"><Picture name={trail[stage].icon}/></span>}
+          <Stars count={stageStars(result.score)}/>
+        </div>
         <h3>{isPassed ? (stage === trail.length - 1 ? '到达星光岛，整条航线走完啦！' : '过关啦！下一站是' + trail[stage + 1].name) : '再练一轮，60 分就能过关。'}</h3>
       </>}
       <h2>{result.score} 分</h2>
       <p>答对 {result.correct} / {result.items.length} 题　用时 {formatTime(result.elapsed)}</p>
+      {record.best !== null && <p className="best-time">历史最佳 {formatTime(record.best)}</p>}
       {isSaving ? <p>正在保存…</p> : unsaved ?
         <p role="alert">没保存成功，请检查本机空间。<button className="link" onClick={() => save(unsaved)}>重试保存</button></p> :
-        <p className="reward">{isRecord && '刷新最佳用时！'}{result.score === 100 && !isRecord && '全部答对啦！'}★ +{result.stars}</p>}
-      {promotion && <p className="promotion">{promotion[2]} 小兔升级啦！现在是{promotion[1]}。</p>}
-      {result.mistakes.length > 0 ? <Answers items={result.mistakes} /> : <img src="./bunny.png" alt="" />}
+        <p className="reward">{isRecord && '刷新最佳用时！'}{result.score === 100 && !isRecord && '全部答对啦！'} <Picture name="star"/> +{result.stars} 星</p>}
+      {promotion && <p className="promotion"><Picture name={promotion[2]}/> 小兔升级啦！现在是{promotion[1]}。</p>}
+      {result.mistakes.length > 0 ? <Answers items={result.mistakes} /> : stage === undefined && <img src="./bunny.webp" alt="" />}
       <div className="actions">
         {result.mistakes.length > 0 && <button disabled={isSaving}
           onClick={() => start(course, result.mistakes.map(item => item.key))}>再练错题</button>}

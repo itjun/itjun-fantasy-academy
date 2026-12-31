@@ -1,9 +1,10 @@
 html { --window-bar-height: 34px; scroll-padding-top: var(--window-bar-height); }
-body #root { padding-top: var(--window-bar-height); }
 .window-bar {
   position: fixed; inset: 0 0 auto; z-index: 10; height: var(--window-bar-height);
-  display: flex; justify-content: flex-end; background: var(--island-background) fixed;
+  display: flex; justify-content: flex-end; background: var(--sky);
 }
+/* macOS 使用原生窗口按钮，保留拖动区域，让背后的插画延伸到顶边。 */
+body .window-bar:empty { background: transparent; }
 .window-bar, main > header {
   --wails-draggable: drag;
   -webkit-user-select: none; user-select: none;
@@ -12,10 +13,10 @@ body #root { padding-top: var(--window-bar-height); }
 main > header dialog { -webkit-user-select: text; user-select: text; }
 .window-bar button {
   width: 44px; padding: 0; border-radius: 0; box-shadow: none;
-  background: transparent; color: #375970; font: 20px/1 sans-serif;
+  background: transparent; color: var(--secondary-text); font: 20px/1 sans-serif;
 }
 .window-bar button:hover { background: #bcdfea; }
-.window-bar button:last-child:hover { background: #b63855; color: white; }
+.window-bar button:last-child:hover { background: var(--error); color: white; }
 .window-bar button:focus-visible { outline-offset: -3px; }
 
 .mast .settings-trigger {
@@ -23,7 +24,7 @@ main > header dialog { -webkit-user-select: text; user-select: text; }
 }
 .settings-trigger span {
   position: absolute; top: 2px; right: -3px; width: 9px; height: 9px;
-  background: var(--berry); border-radius: 50%;
+  background: var(--primary); border-radius: 50%;
 }
 dialog.settings { width: min(380px, 94vw); padding: 16px 20px 20px; }
 .settings .update-title { padding-left: 10px; }
@@ -31,19 +32,19 @@ dialog.settings { width: min(380px, 94vw); padding: 16px 20px 20px; }
 .settings-list { margin-top: 10px; }
 .settings-list button {
   display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px;
-  background: transparent; box-shadow: none; color: #35455e; font-size: 17px; border-radius: 12px;
+  background: transparent; box-shadow: none; color: var(--text); font-size: 17px; border-radius: 12px;
 }
-.settings-list button:enabled:hover { background: #e6f4fb; }
+.settings-list button:enabled:hover { background: var(--secondary); }
 .settings-list button:focus-visible { outline-offset: -2px; }
-.settings-list svg { width: 20px; height: 20px; color: #286885; }
-.settings-list small, .settings-list svg:not(:first-child) { margin-left: auto; color: #577182; font-weight: 500; }
+.settings-list svg { width: 20px; height: 20px; color: var(--selected); }
+.settings-list small, .settings-list svg:not(:first-child) { margin-left: auto; color: var(--muted); font-weight: 500; }
 .settings-list small + svg:not(:first-child) { margin-left: -8px; }
 .settings-list hr { margin: 5px 10px; border: 0; border-top: 1px solid var(--line); }
-.settings-list button:last-child, .settings-list button:last-child svg { color: #a23154; }
-.settings-list button:last-child:enabled:hover { background: #ffe7e6; }
+.settings-list button:last-child, .settings-list button:last-child svg { color: var(--error); }
+.settings-list button:last-child:enabled:hover { background: var(--error-bg); }
 .settings .about { text-align: center; font-size: 15px; }
 .settings .about img { display: block; width: 108px; margin: 0 auto; }
-.settings .about h3 { margin-top: 0; font-size: 23px; color: #754534; }
+.settings .about h3 { margin-top: 0; font-size: 23px; color: var(--title); }
 dialog.settings > p { padding-inline: 10px; }
 dialog.settings .actions { justify-content: center; margin-top: 24px; }
 dialog.settings .actions button { padding-inline: 20px; }

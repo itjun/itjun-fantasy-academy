@@ -21,7 +21,7 @@ async function loadVoice(context: AudioContext, signal: AbortSignal) {
   return context.decodeAudioData(await response.arrayBuffer())
 }
 
-export function useGuidance(round: ReturnType<typeof newDrill>, isGuided: boolean) {
+export function useGuidance(round: ReturnType<typeof newDrill>, isGuided: boolean, isChoosing: boolean) {
   const [isEnabled, setEnabled] = useState(readPreference)
   const [message, setMessage] = useState('')
   const [replay, setReplay] = useState(0)
@@ -58,7 +58,7 @@ export function useGuidance(round: ReturnType<typeof newDrill>, isGuided: boolea
 
   useLayoutEffect(() => {
     const audio = player.current
-    if (!audio) return
+    if (!audio || isChoosing) return
     const { context } = audio
     const sources: AudioBufferSourceNode[] = []
     let isStopped = false
@@ -105,7 +105,7 @@ export function useGuidance(round: ReturnType<typeof newDrill>, isGuided: boolea
       window.removeEventListener('blur', stop)
       stop()
     }
-  }, [round, isEnabled, isGuided, replay])
+  }, [round, isEnabled, isGuided, isChoosing, replay])
 
   return { isEnabled, toggle, message, repeat: () => { setMessage(''); setReplay(n => n + 1) } }
 }

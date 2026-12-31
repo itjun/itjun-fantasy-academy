@@ -1,87 +1,88 @@
-nav { gap: 6px; padding-inline: 22px; }
-nav button { padding-inline: 17px; }
 .voyage { padding: 22px 22px 14px; }
 .voyage .line { padding: 0 12px 15px; }
-.voyage .line span { color: #84511c; font-weight: bold; }
+.voyage .line span { color: var(--primary-dark); font-weight: bold; }
 .sea {
-  position: relative; height: clamp(307px, 42vh, 375px); border-radius: 18px;
-  background: #afe5ef; box-shadow: inset 0 4px #98d8e7;
+  position: relative; height: clamp(307px, 42vh, 375px); border-radius: 28px;
+  background: #c5eaf3 url('./art/ripples.svg') repeat;
+  box-shadow: inset 0 0 0 2px #a4d6e6;
 }
-.sea svg { width: 100%; height: 100%; position: absolute; inset: 0; }
-.sea path { fill: none; stroke: #4c94ad; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 12; }
+.sea > svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+.sea > svg path { fill: none; stroke: #5495b6; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 7 12; }
 .sea .ripples { stroke: #ebfdff; stroke-dasharray: none; stroke-width: 5; }
 .sea .island {
-  position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center;
+  gap: 0; position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center;
   background: none; box-shadow: none; padding: 0; opacity: 1; font-size: 15px;
 }
-.island span {
+.island > span {
   display: grid; place-items: center; font-size: 34px; height: 49px; width: 78px;
-  border-radius: 48% 55% 48% 55%; background: #a7d77c;
-  box-shadow: 0 4px #77b46f, 0 7px 0 4px #ffe5a1, 0 10px 0 5px #78c8d9, 0 9px 0 9px #c5f4f5;
+  border-radius: 48% 55% 48% 55%; background: #b8ebd1;
+  box-shadow: 0 4px 0 2px var(--sand), 0 5px 0 5px #edffff;
 }
+.island > span .picture { transform: translateY(-16%) scale(1.35); }
 .island b {
   position: relative;
-  color: #254e66; background: #fffdf4; border-radius: 8px; padding: 3px 8px;
+  color: var(--title); background: var(--paper); border-radius: 12px; padding: 3px 8px;
   margin-top: 2px; box-shadow: 0 2px 0 #84bccb;
 }
-.island small { color: #754307; font-size: 17px; letter-spacing: 2px; height: 21px; }
+.island small { color: var(--primary-dark); font-size: 17px; letter-spacing: 2px; height: 21px; }
 .sea button.island:disabled { opacity: 1; }
-.island:disabled span { background: #c7e2bd; box-shadow: 0 5px #a6d3b4, 0 8px 0 4px #f9eac3; }
+.island:disabled > span { background: #ddf1e4; box-shadow: 0 4px 0 2px #fff1cc; }
 .island:disabled b { color: #406374; }
 .island:disabled small { font-weight: normal; font-size: 12px; color: #356278; margin-top: 2px; }
-.island[aria-pressed=true] b { background: #b6335e; color: white; }
-.island[aria-pressed=true] span { outline: 4px solid white; outline-offset: 5px; }
+.island[aria-pressed=true] b { background: var(--primary-dark); color: white; }
+.island[aria-pressed=true] > span { outline: 4px solid var(--primary); outline-offset: 5px; }
 @media (min-width: 681px) { .sea .island b { margin-top: 6px; } }
-.island:not(:disabled):hover span { transform: translateY(-3px); }
+.island:not(:disabled):hover > span { transform: translateY(-3px); }
 .departure { display: flex; align-items: center; gap: 12px; padding: 15px 2% 4px 0; }
 .departure img { width: 145px; }
-.departure p { margin: 5px 0; font-weight: bold; color: #994426; }
-.departure small { color: #61534b; }
+.departure p { margin: 5px 0; font-weight: bold; color: var(--primary-dark); }
+.departure small { color: var(--muted); }
 .departure button { margin-left: auto; min-width: 145px; }
-.medals { display: flex; justify-content: center; gap: 9px; color: #ed9a13; font-size: 40px; margin-bottom: 12px; }
-.medals span:nth-child(2) { margin-top: -12px; font-size: 48px; }
+.stars { display: inline-flex; justify-content: center; }
+.stars .picture { width: 1.1em; height: 1.1em; }
+.medals { margin: 0 auto 10px; font-size: clamp(28px, 5.5svh, 58px); line-height: 1; }
+.medals .stars { gap: .12em; }
+.medals .picture:nth-child(2) { margin-top: -.28em; font-size: 1.22em; }
+.landmark {
+  display: grid; place-items: end center; margin: 0 auto 1em; width: 2.8em; height: 1em;
+  border-radius: 50%; background: #b8ebd1; box-shadow: 0 4px 0 2px var(--sand);
+}
+.landmark .picture { width: 1.75em; height: 1.75em; margin-top: -1em; }
+.medals:has(.landmark) { padding-top: 1em; }
 @media (prefers-reduced-motion: no-preference) {
-  .medals span { animation: prize .36s ease-out backwards; }
-  .medals span:nth-child(2) { animation-delay: .08s; }
-  .medals span:nth-child(3) { animation-delay: .16s; }
+  .medals .stars .picture { animation: prize .36s ease-out backwards; }
+  .medals .stars .picture:nth-child(2) { animation-delay: .08s; }
+  .medals .stars .picture:nth-child(3) { animation-delay: .16s; }
   @keyframes prize { from { transform: scale(.4) rotate(-18deg); opacity: 0; } }
-  .island[aria-pressed=true] span { animation: arrival .4s ease-out; }
+  .island[aria-pressed=true] > span { animation: arrival .4s ease-out; }
   @keyframes arrival { 50% { transform: translateY(-7px); } }
 }
-.mix-line { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed #dfd8c7; padding: 9px 0; }
+.mix-line { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed var(--line); padding: 9px 0; }
 .mix-line label { display: flex; align-items: center; font-size: 18px; font-weight: bold; gap: 10px; padding: 7px 0; cursor: pointer; }
-.mix-line input { width: 23px; height: 23px; margin: 0; accent-color: #bc365c; }
+.mix-line input { width: 23px; height: 23px; margin: 0; accent-color: var(--primary); }
 .mix-line select { width: max(46%, 225px); }
 .number-form { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .number-form input { width: 110px; font-size: 24px; }
 .picker.operations { max-width: 365px; }
 .picker.operations button { padding: 9px 12px; }
-.world { background: #d3f0ff; }
+.world { background: var(--sea); }
 .world img { width: 100%; height: 100%; border-radius: inherit; display: block; }
 @media (max-width: 820px) {
-  nav { gap: 4px; padding-inline: 16px; }
-  nav button { font-size: 15px; padding-inline: 11px; }
   .voyage { padding-inline: 14px; }
   .departure img { width: 110px; }
 }
 @media (max-width: 680px) {
-  .mast { padding-bottom: 9px; }
-  nav { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 0 10px; gap: 4px; }
-  nav button, nav button[aria-current] {
-    padding: 10px 7px; font-size: 14px; border-radius: 10px; flex: 1 0 auto; box-shadow: none;
-  }
-  nav button[aria-current] { color: white; background: #216580; }
-  nav small { top: -4px; right: -4px; font-size: 10px; }
   .voyage { padding: 14px 10px 16px; }
   .voyage .line { padding: 0 4px 10px; gap: 3px; }
   .voyage .line span { font-size: 13px; }
   .sea { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); height: 435px; padding: 6px 3px; }
-  .sea svg { display: none; }
+  .sea > svg { display: none; }
   .sea .island {
     position: relative; left: auto !important; top: auto !important; transform: none; align-content: center;
     font-size: 13px; display: grid; grid-template-columns: 45% 55%; grid-template-rows: 24px 22px; justify-items: start;
   }
-  .island span { grid-row: span 2; justify-self: center; width: 40px; height: 34px; font-size: 23px; }
+  .island > span { grid-row: span 2; justify-self: center; width: 40px; height: 34px; font-size: 23px; }
+  .island > span .picture { transform: translateY(-8%) scale(1.15); }
   .island b { padding: 2px 4px; font-size: 12px; }
   .island small { padding: 2px 0 0 6px; font-size: 14px; }
   .island:disabled small { font-size: 11px; }
@@ -92,7 +93,6 @@ nav button { padding-inline: 17px; }
   .departure small { font-size: 12px; }
   .mix-line select { width: 65%; font-size: 14px; }
   .mix-line label { font-size: 15px; gap: 5px; }
-  .quiz .stars svg { width: min(3.2vw, 15px); }
 }
 @media (max-height: 660px) and (min-width: 681px) {
   .voyage { padding-block: 10px; }
@@ -100,6 +100,6 @@ nav button { padding-inline: 17px; }
   .departure { padding-top: 8px; }
   .departure img { width: 90px; }
   .sea { height: 275px; }
-  .island span { height: 43px; width: 65px; font-size: 29px; }
+  .island > span { height: 43px; width: 65px; font-size: 29px; }
   .island b { font-size: 13px; }
 }

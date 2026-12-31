@@ -1,3 +1,4 @@
+import { Picture } from '../art/Picture'
 import { useState } from 'react'
 import { formatTime } from '../records'
 import { dayKey, pending, progress, type Report } from './archive'
@@ -17,9 +18,9 @@ type JournalProps = { reports: Report[], retry: (course: Course, keys: string[])
 
 export function Mistakes({ reports, retry }: JournalProps) {
   const groups = [...pending(reports)]
-  return <section className="paper page">
+  return <section className="page">
     <h2>错题本</h2>
-    {!groups.length && <div className="empty"><img src="./bunny.png" alt="" /><p>暂时没有需要重练的题。</p></div>}
+    {!groups.length && <div className="empty"><img src="./bunny.webp" alt="" /><p>暂时没有需要重练的题。</p></div>}
     {groups.map(([course, items]) => {
       const batch = [...items.values()].slice(0, 'mode' in course ? 10 : 5)
       return <div key={course.id} className="group">
@@ -68,7 +69,7 @@ export function History({ reports, retry }: JournalProps) {
   const focus = [...pending(reports)]
     .filter(([course]) => filter === '全部学科' || course.subject === filter)
     .sort((a, b) => b[1].size - a[1].size)[0]
-  return <section className="paper page">
+  return <section className="page">
     <div className="line">
       <h2>学习记录</h2>
       <select aria-label="按学科筛选" value={filter} onChange={e => { setFilter(e.target.value); setCount(10) }}>
@@ -101,22 +102,22 @@ export function Growth({ reports }: { reports: Report[] }) {
   const { stars, days, streak, todayCount } = progress(reports)
   const journey = trailProgress(reports)
   const achievements = [
-    ['🌱', '第一次交卷', reports.length > 0],
-    ['🏆', '常规练习满分', reports.some(r => !r.isReview && r.score === 100)],
-    ['🌈', '一轮错题全对', reports.some(r => r.isReview && r.score === 100)],
-    ['📚', '六科都练过', new Set(reports.flatMap(r => r.details.map(d => d.lesson.subject))).size === subjects.length],
-    ['🌞', '学习满七天', days >= 7],
-    ['💯', '累计答对百题', reports.reduce((n, r) => n + r.correct, 0) >= 100],
-    ['⛵', '走完奇幻航线', journey.unlocked === trail.length],
-    ['✨', '每关都是三星', journey.total === trail.length * 3],
+    ['sprout', '第一次交卷', reports.length > 0],
+    ['trophy', '常规练习满分', reports.some(r => !r.isReview && r.score === 100)],
+    ['rainbow', '一轮错题全对', reports.some(r => r.isReview && r.score === 100)],
+    ['books', '六科都练过', new Set(reports.flatMap(r => r.details.map(d => d.lesson.subject))).size === subjects.length],
+    ['sun', '学习满七天', days >= 7],
+    ['hundred', '累计答对百题', reports.reduce((n, r) => n + r.correct, 0) >= 100],
+    ['boat', '走完奇幻航线', journey.unlocked === trail.length],
+    ['star', '每关都是三星', journey.total === trail.length * 3],
   ] as const
-  return <section className="paper page growth">
+  return <section className="page growth">
     <div>
       <h2>小兔成长册</h2>
       <Bunny stars={stars} />
       <h3>共收集 {stars} 颗星</h3>
       <p>每答对一题收集 1 颗星，常规练习满分再送 2 颗。</p>
-      <ol>{stages.map(([n, name, icon]) => <li key={n}>{icon} {name}　{n} 星 {stars >= n && '✓'}</li>)}</ol>
+      <ol>{stages.map(([n, name, icon]) => <li key={n}><Picture name={icon}/> {name}　{n} 星 {stars >= n && '✓'}</li>)}</ol>
     </div>
     <div>
       <h2>今天完成 {todayCount} 轮</h2>
@@ -124,7 +125,7 @@ export function Growth({ reports }: { reports: Report[] }) {
       <h3>我的贴纸</h3>
       <ul>{achievements.map(([icon, name, isEarned]) =>
         <li key={name} className={isEarned ? 'earned' : ''}>
-          <span aria-hidden="true">{icon}</span>{name}<small>{isEarned ? '已获得' : '未获得'}</small>
+          <Picture name={icon}/>{name}<small>{isEarned ? '已获得' : '未获得'}</small>
         </li>)}</ul>
     </div>
   </section>

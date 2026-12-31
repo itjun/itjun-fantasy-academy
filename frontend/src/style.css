@@ -1,126 +1,105 @@
 :root {
   font-family: "Microsoft YaHei UI", "PingFang SC", sans-serif;
-  color: #35455e;
-  background: #daf3ff;
-  --island-size: 100% 100%;
-  --island-background: url('/island.svg') center / var(--island-size) no-repeat;
-  --berry: #ca4167;
-  --line: #e5e5dd;
+  color: var(--text);
+  background: var(--sky);
+  --round: "Yuanti SC", "YouYuan", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --primary: #216e9d;
+  --line: #c9dee7;
+  --paper: #fffef9;
+  --text: #35455e;
+  --title: #204f73;
+  --outline: #744b3d;
+  --binding: #98c9df;
+  --sky: #daf3ff;
+  --sea: #bfe9f4;
+  --sand: #ffe5ad;
+  --blue: #c2e9ff;
+  --gold: #ffce55;
+  --coral: #ff8990;
+  --leaf: #7bcf9c;
+  --success: #15583d;
+  --success-bg: #c0f1d7;
+  --error: #a1380d;
+  --error-bg: #ffebd5;
+  --primary-dark: #115485;
+  --link: #155e82;
+  --focus: #1747a2;
+  --selected: #176fa1;
+  --secondary: #e6f4fb;
+  --secondary-hover: #d1ecfb;
+  --secondary-text: #315972;
+  --secondary-rim: #a2cee6;
+  --muted: #536b80;
+  --track: #d6ecf8;
+  --progress: #4aa99e;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1;
-  background: var(--island-background);
-}
-#root { min-height: 100svh; display: flex; padding: 18px 0 28px; }
+.picture { width: 1.35em; height: 1.35em; vertical-align: middle; flex: none; }
+h1, h2, h3 { font-family: var(--round); }
+#root { min-height: 100svh; display: flex; padding-top: var(--window-bar-height, 0px); }
 main { width: min(850px, 92%); margin: auto; }
 h1, h2, p { margin: 0; }
-header, .metric, .paper-head, footer, .actions, .stars { display: flex; align-items: center; }
+header, .actions { display: flex; align-items: center; }
 header { padding: 0 4% 8px 0; }
-.bunny { width: clamp(124px, 21vh, 176px); margin-right: -8px; }
-.title { margin-right: auto; }
-h1 { font-size: 36px; color: #754534; letter-spacing: 3px; text-shadow: 0 3px #fff; }
+h1 { font-size: 36px; color: var(--title); letter-spacing: 3px; }
 select {
-  font: inherit; color: #35566a; font-weight: bold; border: none;
+  font: inherit; color: var(--secondary-text); font-weight: bold; border: none;
   background: transparent; margin: 3px 0 0 -4px; cursor: pointer;
 }
-.metric { gap: 10px; font-size: 14px; color: #456175; }
-.metric svg { width: 31px; fill: none; stroke: #3684a0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.best svg { stroke: #b77014; fill: #ffdf86; }
-.best { margin-left: 5%; }
-strong { display: block; font: 700 26px/1.25 "Trebuchet MS", sans-serif; color: #30455d; }
-.paper {
-  background: #fffef9; padding: 0 4% 16px; border: 3px solid #ebc998;
-  border-radius: 24px; box-shadow: 0 5px #fff4d9, 0 9px #e1b888, 0 14px 0 3px #dd7e75, 0 23px 18px #37596521;
-}
-.paper-head { gap: 16px; height: clamp(52px, 8vh, 72px); border-bottom: 2px dashed #ebd9bf; }
-.paper-head span { white-space: nowrap; font-size: 15px; color: #6d5a51; }
-h2 { font-size: 21px; color: #744937; }
-.stars { margin-left: auto; gap: 4px; }
-.stars svg { width: 22px; fill: #f4eee3; stroke: #d8ccbc; stroke-width: 2; stroke-linejoin: round; }
-.stars .lit { fill: #ffda60; stroke: #e89f2b; }
-.exercises { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8%; position: relative; }
-.exercises::before {
-  content: ""; position: absolute; left: 50%; top: 6%; bottom: 6%; border-left: 2px dashed #eee2d4;
-}
-.question {
-  display: grid; align-items: center; text-align: center;
-  grid-template-columns: 14% 16% 13% 16% 13% 22% 6%;
-  font: 700 clamp(25px, 3.8vw, 33px) "Trebuchet MS", sans-serif;
-  height: clamp(65px, 10vh, 92px); cursor: text;
-}
-.question:nth-child(n+3) { border-top: 1px solid var(--line); }
-.question small {
-  width: 30px; line-height: 30px; font-size: 16px;
-  border-radius: 50%; background: #ffead3; color: #89523a;
-}
-.question:nth-child(4n+2) small { background: #d9f3ec; color: #256455; }
-.question:nth-child(4n+3) small { background: #e9e4ff; color: #5d5093; }
-.question:nth-child(4n) small { background: #ffe3e8; color: #9d425e; }
+strong { display: block; font: 700 26px/1.25 "Trebuchet MS", sans-serif; color: var(--text); }
+h2 { font-size: 21px; color: var(--title); }
+
 input {
   width: 100%; height: clamp(45px, 6.8vh, 56px); padding: 0; border-radius: 13px;
-  font: inherit; text-align: center; color: inherit; background: #fcfcf9;
-  border: 2px solid #d6d8d8; caret-color: var(--berry);
+  font: inherit; text-align: center; color: inherit; background: white;
+  border: 2px solid var(--binding); caret-color: var(--primary);
 }
-.feedback { font-size: 19px; margin-left: 5px; }
-.right input { background: #ecfaf4; border-color: #7acaaa; }
-.right .feedback { color: #229064; }
-.retry input:not(:focus) { border-color: #e5904b; background: #fff4df; }
-.retry .feedback { color: #ae5919; }
-.retry:focus-within .feedback { visibility: hidden; }
-input:focus { outline: 3px solid #ffdee4; border-color: #e96885; background: white; }
-footer { justify-content: space-between; margin: 34px 3% 0; gap: 16px; }
-footer p { font-weight: bold; color: #244e5c; }
+input:focus { outline: 3px solid var(--sky); border-color: var(--primary); background: white; }
 button {
-  border: 0; border-radius: 18px; background: var(--berry); color: white;
-  font: inherit; font-weight: bold; font-size: 19px; white-space: nowrap;
-  padding: 13px 38px; box-shadow: 0 4px #96324d; cursor: pointer;
+  border: 0; border-radius: 26px; background: var(--primary); color: white;
+  font: bold 19px var(--round); white-space: nowrap;
+  padding: 13px 38px; box-shadow: 0 3px var(--primary-dark); cursor: pointer;
 }
-button:hover { background: #bb3156; }
+button:hover { background: #10699d; }
 button:active { transform: translateY(2px); }
-button:focus-visible, select:focus-visible { outline: 3px solid #235a95; outline-offset: 5px; }
-.secondary { background: #e6f4fb; box-shadow: 0 4px #acccdf; color: #37596b; }
-.secondary:hover { background: #d1ecfb; }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.secondary { background: var(--secondary); box-shadow: 0 3px var(--secondary-rim); color: var(--secondary-text); }
+.secondary:hover { background: var(--secondary-hover); }
 .result { padding: 32px 16px; text-align: center; }
 .result img { width: 175px; }
-.result h2 { color: var(--berry); font-size: 44px; }
+.result h2 { color: var(--primary); font-size: 44px; }
 .result p { margin: 8px auto; font-size: 20px; }
 .mistakes { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); max-width: 600px; margin: 18px auto; gap: 10px; font-size: 21px; }
-del { color: #ae4c44; }
-b { color: #20715b; }
+del { color: var(--error); }
+b { color: var(--success); }
 .actions { margin-top: 24px; gap: 14px; justify-content: center; }
 [role=alert] { margin-top: 28px; text-align: center; }
 @media (min-width: 681px) and (max-height: 635px) {
-  #root { padding: 8px 0 14px; }
-  .bunny { width: 100px; }
   h1 { font-size: 26px; }
-  .paper-head { height: 45px; }
-  .question { height: clamp(53px, 10vh, 63px); }
   input { height: 41px; }
-  footer { margin-top: 26px; }
   button { padding: 10px 30px; }
 }
 @media (max-width: 680px) {
-  :root { --island-size: cover; }
-  #root { padding-top: 10px; }
   main { width: min(94%, 460px); }
   header { padding-right: 1%; }
-  .bunny { width: 24%; }
   h1 { font-size: 24px; }
-  select, .metric, .paper-head span { font-size: 12px; }
-  .metric svg { display: none; }
+  select { font-size: 12px; }
   strong { font-size: 17px; }
-  .best { margin-left: 3%; }
-  .paper-head { height: 50px; gap: 6px; }
   h2 { font-size: 16px; }
-  .stars { gap: 1px; }
-  .stars svg { width: min(3.7vw, 17px); }
-  .exercises { grid-template-columns: 1fr; }
-  .exercises::before { display: none; }
-  .question { font-size: 26px; height: clamp(55px, 6.7svh, 63px); }
-  .question:nth-child(2) { border-top: 1px solid var(--line); }
   input { height: 43px; }
   button { font-size: 16px; padding: 12px 20px; }
-  footer p { font-size: 13px; }
+}
+
+/* 小兔发夹上的花用作标题装饰，窄屏优先留出返回和练习选项的位置。 */
+.lobby h2::before, .lobby h2::after,
+.study-bar h1::before, .study-bar h1::after {
+  content: ""; display: inline-block; width: 1.55em; height: .95em;
+  margin-inline: .36em; vertical-align: -.1em;
+  background: url('./art/daisy.svg') center / contain no-repeat;
+}
+.lobby h2::after, .study-bar h1::after { transform: scaleX(-1); }
+@media (max-width: 680px) {
+  .study-bar h1::before, .study-bar h1::after { display: none; }
+  .lobby h2::before, .lobby h2::after { width: 1.15em; margin-inline: .16em; }
 }

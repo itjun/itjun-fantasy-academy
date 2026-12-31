@@ -1,7 +1,8 @@
+import { Picture } from '../art/Picture'
 import { useEffect, useRef, useState } from 'react'
 import { continents, type Card } from '../subjects/bank'
 import { lookup, shuffled, sourceOf, type Round } from './courses'
-import { Stars } from './Widgets'
+import { Step } from './Study'
 
 function Pronounce({ word }: { word: string }) {
   const [message, setMessage] = useState('')
@@ -90,7 +91,7 @@ function Challenge({ card, isLast, next }: { card: Card, isLast: boolean, next: 
       </div>
     </>}
     {value && <div className="explain" role="status">
-      <p>{isRight ? <b>答对啦！</b> : <>你的答案是 <del>{value}</del>，正确答案是 <b>{card.answer}</b></>}</p>
+      <p>{isRight ? <b className="correct"><Picture name="star"/> 答对啦！</b> : <>你的答案是 <del>{value}</del>，正确答案是 <b>{card.answer}</b></>}</p>
       {card.note && <p>{card.note}</p>}
       <button autoFocus onClick={() => next(value)}>{isLast ? '查看成绩' : '下一题'}</button>
     </div>}
@@ -108,12 +109,8 @@ export function Quiz({ round, onFinish }: { round: Round, onFinish: (values: str
     if (values.length === round.keys.length) onFinish(values)
     else setAnswers(values)
   }
-  return <section className="paper quiz">
-    <div className="paper-head">
-      <h2>{lesson.subject}{round.isReview && '重练'}</h2>
-      <Stars values={round.keys.map((_, i) => answers[i] ?? '')} />
-      <span>第 {index + 1} / {round.keys.length} 题</span>
-    </div>
+  return <section className="exercise quiz" aria-label={lesson.subject + (round.isReview ? '重练' : '练习')}>
+    <Step current={index + 1} total={round.keys.length}/>
     <Challenge key={key} card={card} next={next} isLast={index === round.keys.length - 1} />
   </section>
 }

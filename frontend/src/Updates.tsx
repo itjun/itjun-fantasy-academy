@@ -14,8 +14,8 @@ const releasePage = 'https://github.com/itjun/itjun-fantasy-academy/releases/lat
 const call = (method: string, ...args: unknown[]) => Call.ByName('main.AppUpdate.' + method, ...args)
 const size = (bytes: number) => (bytes / 1048576).toFixed(1) + ' MB'
 
-// 仅在学园主页挂载，答题期间的更新提示等回到主页再显示。
-export default function Updates({ isSaving, isTyping }: { isSaving: boolean, isTyping: boolean }) {
+// 练习模块只显示强制更新和安装进度，可选提醒留到学园首页。
+export default function Updates({ isSaving, isPracticing }: { isSaving: boolean, isPracticing?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const lock = useRef(false)
   const [isPending, setPending] = useState(false)
@@ -50,8 +50,8 @@ export default function Updates({ isSaving, isTyping }: { isSaving: boolean, isT
   }, [])
 
   useEffect(() => {
-    if (!isSaving && (isBlocked || (state?.prompt && !isTyping))) dialog.current?.showModal()
-  }, [state?.prompt, isSaving, isBlocked, isTyping])
+    if (!isSaving && (isBlocked || (state?.prompt && !isPracticing))) dialog.current?.showModal()
+  }, [state?.prompt, isSaving, isBlocked, isPracticing])
 
   async function run(method: string, ...args: unknown[]) {
     if (lock.current || isSaving) return
@@ -80,8 +80,8 @@ export default function Updates({ isSaving, isTyping }: { isSaving: boolean, isT
   }
 
   return <>
-    <Settings isSaving={isSaving} version={state?.current} hasUpdate={state?.hasUpdate}
-      isLoading={!state && !error} checkUpdate={open} />
+    {!isPracticing && <Settings isSaving={isSaving} version={state?.current} hasUpdate={state?.hasUpdate}
+      isLoading={!state && !error} checkUpdate={open} />}
     <dialog className="updates" ref={dialog} aria-labelledby="update-title"
       onCancel={event => { if (isBlocked || isPending) event.preventDefault() }}>
       <div className="update-title">

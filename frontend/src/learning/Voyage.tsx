@@ -1,3 +1,4 @@
+import { Picture } from '../art/Picture'
 import { useState } from 'react'
 import type { Report } from './archive'
 import { stageStars, trail, trailProgress } from './trail'
@@ -9,10 +10,10 @@ export function Trail({ reports, enter }: { reports: Report[], enter: (index: nu
   const course = stage.course
   const completed = unlocked === trail.length
   const description = 'parts' in course ? course.parts.map(c => c.subject).join('、') : course.title
-  return <section className="paper voyage">
+  return <section className="voyage">
     <div className="line">
       <h2>{completed ? '十座小岛都点亮了！' : '奇幻航线'}</h2>
-      <span>已过 {unlocked} / {trail.length}　★ {total} / {trail.length * 3}</span>
+      <span>已过 {unlocked} / {trail.length}　<Picture name="star"/> {total} / {trail.length * 3}</span>
     </div>
     <div className="sea">
       <svg viewBox="0 0 1000 400" aria-hidden="true" preserveAspectRatio="none">
@@ -25,14 +26,14 @@ export function Trail({ reports, enter }: { reports: Report[], enter: (index: nu
           className="island" disabled={i > unlocked} aria-pressed={i === current}
           aria-label={'第' + (i + 1) + '关 ' + island.name + (i > unlocked ? ' 未解锁' : ' ' + stars + '星')}
           onClick={() => setCurrent(i)}>
-          <span>{island.icon}</span>
+          <span><Picture name={island.icon}/></span>
           <b>{i + 1} {island.name}</b>
-          <small>{i > unlocked ? '未解锁' : '★'.repeat(stars) + '☆'.repeat(3 - stars)}</small>
+          <small>{i > unlocked ? '未解锁' : <Stars count={stars}/>}</small>
         </button>
       })}
     </div>
     <div className="departure">
-      <img src="./bunny.png" alt="小兔" />
+      <img src="./bunny.webp" alt="小兔" />
       <div>
         <h3>第 {current + 1} 关　{stage.name}</h3>
         <p>{description}</p>
@@ -41,4 +42,10 @@ export function Trail({ reports, enter }: { reports: Report[], enter: (index: nu
       <button onClick={() => enter(current)}>{current < unlocked ? '再闯一次' : '出发'}</button>
     </div>
   </section>
+}
+
+export function Stars({ count }: { count: number }) {
+  return <span role="img" aria-label={count + ' 星'} className="stars">
+    {[1, 2, 3].map(n => <Picture key={n} name={n <= count ? 'star' : 'emptyStar'}/>)}
+  </span>
 }

@@ -99,7 +99,7 @@ export function Settings({ isSaving, isLoading, version, hasUpdate, checkUpdate 
         <button disabled={isPending} onClick={() => setView('关闭应用')}><Power />关闭应用</button>
       </div> : <>
         {view === '关于应用' ? <div className="about">
-          <img src="./bunny.png" alt="" />
+          <img src="./bunny.webp" alt="" />
           <h3>奇幻学园</h3>
           <p>{version || '版本信息暂不可用'}　{System.IsMac() ? 'macOS' : System.IsWindows() ? 'Windows' : 'Linux'}</p>
           <p>离线也能练习，学习档案保存在这台设备上。</p>

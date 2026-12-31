@@ -1,0 +1,126 @@
+.seaside {
+  position: fixed; inset: var(--window-bar-height, 0px) 0 0; z-index: -1; overflow: hidden;
+  pointer-events: none; --outline: #975938; --gold: #ffda75;
+}
+.seaside .picture { display: block; width: 100%; height: auto; stroke-width: 2; }
+.seaside > * { position: absolute; }
+.sun { width: min(9vw, 14vh); right: 3%; top: 21%; --outline: #c77f32; }
+.cloud { width: min(14vw, 25vh); top: 14%; left: -3%; --outline: #a1d7e4; }
+.gulls { width: 5%; left: 16%; top: 31%; }
+.coast { width: 100%; height: 60%; bottom: 0; }
+.palm {
+  width: min(13vw, 22vh); aspect-ratio: 1; bottom: 43%; left: 0;
+  background: url('/island.svg') left bottom / contain no-repeat;
+}
+.sail { width: min(10vw, 16vh); bottom: 43%; right: 1.8%; }
+.waves { inset: 60% 0 9%; background: url('./wave.svg') space space; background-size: 240px 96px; }
+.seaside::after {
+  content: ""; position: absolute; inset: 41% 0 0;
+  background: url('./water.svg') bottom / 100% 11svh no-repeat, url('./foam.svg') center / 100% 100% no-repeat;
+}
+.fronds {
+  width: min(12vw, 17vh); aspect-ratio: 1.7; bottom: 0; left: 0; z-index: 1;
+  background: url('./fronds.svg') bottom left / contain no-repeat;
+}
+.fronds.right { left: auto; right: 0; transform: scaleX(-1); }
+@media (max-width: 999px), (orientation: portrait) {
+  /* 小窗口把海面放到导航下方，只在上下留白足够时显示船和太阳。 */
+  .seaside {
+    position: absolute; inset: 0; overflow: visible;
+    --margin: max(0px, 50svh - 50% - var(--window-bar-height, 0px) / 2);
+    --space: max(0px, var(--margin) - 16px);
+  }
+  .fronds, .waves, .seaside::after { display: none; }
+  .seaside::before {
+    content: ""; position: fixed; inset: 42% 0 0;
+    background: url('./foam.svg') center / 150% 100% no-repeat;
+  }
+  .seaside .picture { height: 100%; }
+  .sun, .cloud, .gulls {
+    top: auto; bottom: calc(100% + 8px); width: auto; height: min(var(--space), 10svh);
+  }
+  .sun { right: 3%; aspect-ratio: 1; }
+  .cloud { left: 0; aspect-ratio: 1.5; }
+  .gulls { left: 35%; height: min(var(--space), 3svh); }
+  .coast { width: 100vw; left: calc(50% - 50vw); height: min(16svh, var(--margin)); bottom: calc(-1 * var(--margin)); }
+  .palm, .sail {
+    width: auto; aspect-ratio: 1;
+    bottom: calc(var(--waterline) - var(--margin));
+    height: clamp(0px, var(--margin) - 4svh, 8svh);
+  }
+  .palm { --waterline: .8svh; left: calc(50% - 50vw); }
+  .sail { --waterline: 1.5svh; right: 3%; }
+}
+
+.campus {
+  width: min(1100px, 76%); padding-bottom: 6svh; margin: auto;
+  --title: #774633; --sea: #97e1e6; --coral: #ff8576;
+}
+.mast {
+  justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; padding: 0 0 3svh;
+  font-weight: bold; color: var(--secondary-text);
+}
+.mast h1 { margin-right: auto; font-weight: 900; }
+.mast h1 .picture { transform: rotate(-12deg); vertical-align: -.27em; }
+.tally { white-space: nowrap; }
+.coin {
+  display: inline-block; padding: 6px 14px; color: #804a05;
+  background: #fff2c0; border: 2px solid #f4d682; border-radius: 24px;
+}
+.coin .picture { vertical-align: -.25em; }
+.web-links { display: flex; gap: 16px; }
+.web-links a { color: var(--link); text-underline-offset: 3px; }
+.lobby { text-align: center; }
+.lobby img { width: clamp(150px, 26vh, 260px); }
+.lobby h2 { color: #254f70; margin-top: 1svh; font-size: clamp(25px, 3vw, 38px); letter-spacing: .05em; }
+.lobby nav, .lobby button { display: flex; align-items: center; justify-content: center; }
+.lobby button { gap: .45em; }
+.lobby nav:first-of-type { margin: 7svh auto 5svh; }
+.lobby nav:first-of-type button {
+  flex: 1; flex-direction: column; font-size: clamp(21px, 2vw, 28px); padding: 0;
+  color: #274f6e; background: none; box-shadow: none;
+}
+.lobby nav:first-of-type button:hover { color: var(--link); }
+@media (prefers-reduced-motion: no-preference) {
+  .lobby nav:first-of-type button:hover { transform: translateY(-4px); }
+  .lobby nav:first-of-type button:active { transform: translateY(2px); }
+}
+.lobby nav:first-of-type svg {
+  width: 4.15em; height: 4.15em;
+  filter: drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 -3px white)
+          drop-shadow(0 3px white) drop-shadow(0 4px #cfe2e9);
+}
+.lobby nav:last-child { gap: 5%; }
+.lobby .link { font-size: clamp(16px, 1.36vw, 21px); color: #25577a; min-height: 44px; }
+.lobby .link svg { width: 1.2em; }
+.lobby small { background: var(--primary-dark); color: white; border-radius: 16px; padding: 1px 6px; }
+@media (max-width: 999px), (orientation: portrait) {
+  .campus { position: relative; width: 92%; padding-bottom: 4svh; }
+  .lobby h2 { margin-top: .3svh; }
+  .lobby nav:first-of-type { margin-block: 5svh; }
+}
+@media (max-width: 820px) {
+  .mast { gap: 6px 12px; font-size: 14px; }
+  .mast h1 { font-size: 27px; }
+}
+@media (max-width: 680px) {
+  .campus { padding-bottom: 6svh; }
+  .seaside::before { inset-block-start: 35%; }
+  .mast { font-size: 13px; }
+  .mast h1 { letter-spacing: 0; font-size: 22px; }
+  .web-links { margin-left: auto; }
+  .coin { padding: 4px 8px; }
+  .lobby img { width: min(41vw, 19vh); }
+  .lobby nav:first-of-type { flex-wrap: wrap; margin-block: 3svh; row-gap: 2svh; }
+  .lobby nav:first-of-type button { flex: 0 1 29%; font-size: 19px; }
+  .lobby nav:first-of-type svg { width: 3em; height: 3em; }
+  .lobby nav:last-child { display: grid; grid-template-columns: 1fr 1fr; row-gap: 2px; }
+  .lobby .link { font-size: 15px; }
+}
+@media (max-height: 660px) {
+  .campus { padding: 0; }
+  .mast { padding-bottom: 1svh; }
+  .lobby img { width: min(17vh, 100px); }
+  .lobby nav:first-of-type { margin-block: 2svh; row-gap: 1svh; }
+  .lobby nav:first-of-type svg { width: 2em; height: 2em; }
+}

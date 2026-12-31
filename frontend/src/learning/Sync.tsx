@@ -51,7 +51,7 @@ export function Sync({ entries, persist }: Props) {
     }
   }
 
-  return <section className="paper page sync">
+  return <section className="page sync">
     <h2>同步学习档案</h2>
     <p>在这台设备导出，把文件传到另一台设备，再在那里导入。两边都有新记录时，合并后再传回来一次。</p>
     <h3>本机共 {entries.length} 轮</h3>

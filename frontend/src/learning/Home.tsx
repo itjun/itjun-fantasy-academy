@@ -1,9 +1,10 @@
+import { Picture } from '../art/Picture'
 import { useState } from 'react'
 import { limits, type Limit, type Operation } from '../subjects/math/arithmetic'
 import { courses, lessonById, mathCourse, mixedCourse, modes, subjects, type Course, type Lesson, type Subject } from './courses'
 import type { Report } from './archive'
 
-const emblems = ['＋', '文', 'Aa', '🌍', '⌛', '🪐']
+const emblems = ['＋', '文', 'Aa', <Picture name="globe"/>, <Picture name="hourglass"/>, <Picture name="planet"/>] as const
 const taglines = ['算一算，点亮十颗星。', '读准汉字，接上下一句诗。', '跟着小兔认识新单词。', '在世界地图上找一找。', '穿过时间，认识古人。', '从一粒种子看到整个太阳系。']
 
 export function Home({ initial, reports, start }: { initial: Course, reports: Report[], start: (c: Course) => void }) {
@@ -18,7 +19,7 @@ export function Home({ initial, reports, start }: { initial: Course, reports: Re
     else setSelected(courses.find(c => c.subject === name)!)
   }
 
-  return <section className="paper home">
+  return <section className="home">
     <div className="subject-list">
       <h2>今天学什么？</h2>
       {subjects.map((name, i) => {
@@ -30,7 +31,7 @@ export function Home({ initial, reports, start }: { initial: Course, reports: Re
       })}
     </div>
     <div className="lesson">
-      <img src="./bunny.png" alt="" />
+      <img src="./bunny.webp" alt="" />
       <h2>{selected.title}</h2>
       <p>{taglines[count]}</p>
       {'mode' in selected ? <>
@@ -61,7 +62,7 @@ export function Mixer({ initial, start }: { initial: Course, start: (course: Cou
   const [preferences, setPreferences] = useState(() => subjects.map(name =>
     parts.find(c => c.subject === name) ?? courses.find(c => c.subject === name)!))
 
-  return <section className="paper page mixer">
+  return <section className="page mixer">
     <div className="line">
       <h2>混合练习</h2>
       <button className="link" onClick={() => setParts(parts.length === subjects.length ? [] : preferences)}>
