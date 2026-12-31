@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { formatTime } from '../records'
 import { dayKey, pending, progress, type Report } from './archive'
 import { subjects, type Course } from './courses'
-import { trail, trailProgress } from './trail'
+import { legSize, trail, trailProgress } from './trail'
 import { Bunny, stages } from './Widgets'
 
 export function Answers({ items }: { items: Report['details'] }) {
@@ -108,8 +108,10 @@ export function Growth({ reports }: { reports: Report[] }) {
     ['books', '六科都练过', new Set(reports.flatMap(r => r.details.map(d => d.lesson.subject))).size === subjects.length],
     ['sun', '学习满七天', days >= 7],
     ['hundred', '累计答对百题', reports.reduce((n, r) => n + r.correct, 0) >= 100],
-    ['boat', '走完奇幻航线', journey.unlocked === trail.length],
-    ['star', '每关都是三星', journey.total === trail.length * 3],
+    ['boat', '走完第一航段', journey.unlocked >= legSize],
+    ['star', '第一航段全三星', journey.scores.slice(0, legSize).every(score => score === 100)],
+    ['globe', '走完奇幻航线', journey.unlocked === trail.length],
+    ['gem', '每关都是三星', journey.total === trail.length * 3],
   ] as const
   return <section className="page growth">
     <div>

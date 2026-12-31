@@ -146,12 +146,17 @@ export function App() {
   </main>
 
   const home = () => go('学园')
+  if (!round && page === '闯关') return <main className="voyage">
+    <Updates isSaving={isSaving} isPracticing/>
+    <Trail reports={reports} enter={enter} back={home}/>
+    {warning && <p role="alert">{warning}</p>}
+  </main>
+
   if (!round) return <main className="study">
     <Updates isSaving={isSaving} isPracticing/>
     {page === '拼音' ? <Pinyin back={home}/> : page === '打字' ? <Typing back={home}/> : <>
       <StudyBar back={home} title={page} isSaving={isSaving}/>
       <div className="module">
-        {page === '闯关' && <Trail reports={reports} enter={enter} />}
         {page === '单科' && <Home initial={course} reports={reports} start={start} />}
         {page === '混合' && <Mixer initial={mix} start={start} />}
         {page === '错题本' && <Mistakes reports={reports} retry={start} />}
@@ -177,7 +182,7 @@ export function App() {
           {isPassed && <span className="landmark"><Picture name={trail[stage].icon}/></span>}
           <Stars count={stageStars(result.score)}/>
         </div>
-        <h3>{isPassed ? (stage === trail.length - 1 ? '到达星光岛，整条航线走完啦！' : '过关啦！下一站是' + trail[stage + 1].name) : '再练一轮，60 分就能过关。'}</h3>
+        <h3>{isPassed ? (stage === trail.length - 1 ? '到达奇迹岛，整条航线走完啦！' : '过关啦！下一站是' + trail[stage + 1].name) : '再练一轮，60 分就能过关。'}</h3>
       </>}
       <h2>{result.score} 分</h2>
       <p>答对 {result.correct} / {result.items.length} 题　用时 {formatTime(result.elapsed)}</p>

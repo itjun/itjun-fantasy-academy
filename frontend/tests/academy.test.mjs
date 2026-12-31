@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { courses, courseById, lessonById, mixedCourse, lookup, roundSize, startRound } from '../src/learning/courses.ts'
 import { grade, pending, finish, encode, decode, combine, progress } from '../src/learning/archive.ts'
-import { trail, stageStars, trailProgress } from '../src/learning/trail.ts'
+import { legSize, trail, stageStars, trailProgress } from '../src/learning/trail.ts'
 import { makeRound } from '../src/subjects/math/arithmetic.ts'
 
 function perfect(round) {
@@ -68,7 +68,7 @@ test('60 分过关，补星只取最高分，重练和自由练习不能解锁',
   assert.deepEqual([59, 60, 79, 80, 99, 100].map(stageStars), [0, 1, 1, 2, 2, 3])
   const reports = [grade(perfect(startRound(trail[0].course)))]
   assert.equal(trailProgress(reports).unlocked, 0)
-  const entries = trail.map((stage, i) => perfect(startRound(stage.course, undefined, i)))
+  const entries = trail.slice(0, 10).map((stage, i) => perfect(startRound(stage.course, undefined, i)))
   for (const entry of decode(encode(entries))) reports.push(grade(entry))
   const less = structuredClone(entries[0])
   less.items[0].value = '99'
@@ -77,6 +77,24 @@ test('60 分过关，补星只取最高分，重练和自由练习不能解锁',
   assert.equal(trailProgress(reports).unlocked, 10)
   const review = perfect(startRound(trail[0].course, entries[0].items.map(item => item.key)))
   assert.equal(trailProgress([grade(review)]).unlocked, 0)
+})
+
+test('旧航线课程编号不变，通关档案能接着走完四个航段', () => {
+  assert.equal(legSize, 10)
+  assert.equal(trail.length, 40)
+  assert.equal(new Set(trail.map(s => s.name)).size, 40)
+  assert.deepEqual(trail.slice(0, 10).map(s => s.course.id), [
+    'mix10', 'hanzi', 'words', 'multi:mix20,poem,meaning', 'atlas', 'timeline', 'nature', 'carry30',
+    'multi:landmarks,people,space', 'multi:all100,poem,words,atlas,people,nature',
+  ])
+  const entries = trail.map((stage, i) => perfect(startRound(stage.course, undefined, i)))
+  const reports = decode(encode(entries)).map(grade)
+  for (const n of [10, 11, 20, 21, 30, 31, 40]) {
+    const state = trailProgress(reports.filter(r => r.stage < n))
+    assert.equal(state.unlocked, n)
+    assert.equal(state.total, n * 3)
+  }
+  assert.equal(trailProgress(reports.filter(r => r.stage !== 9)).unlocked, 9)
 })
 
 test('重复合并不重复奖励，冲突或畸形档案整批拒绝', () => {

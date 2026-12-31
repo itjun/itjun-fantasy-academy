@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <path fill="#ddf4ff" d="M0 0H1440V112H0Z"/>
+  <path fill="#aaddcc" d="M0 85Q82 52 147 110H0ZM1090 115Q1171 41 1232 82Q1340 20 1440 88V123Z"/>
+  <path fill="#c5ead8" d="M0 102Q74 61 197 115H0ZM1150 115Q1268 69 1327 95Q1396 46 1440 88V121Z"/>
+  <path fill="#cff2fc" d="M0 109Q155 105 325 110T664 111T1044 108T1440 114V168H0Z"/>
+  <g stroke-linecap="round">
+    <path fill="#b5eaf5" d="M1442 157C1260 219 1001 179 997 392S885 582 862 678Q806 875 400 905H1442Z"/>
+    <path fill="#ffe9b9" stroke="#fff" stroke-width="10" d="M1444 202C1270 256 1044 209 1034 408C1025 599 916 583 898 700Q852 893 568 917H1448Z"/>
+    <path fill="#fffdf3" d="M1442 231C1276 281 1078 248 1063 423C1048 618 957 610 935 716Q898 852 764 915H1445Z"/>
+    <path d="M0 899V755Q82 802 175 845T417 910Z" fill="#ffe7b5" stroke="white" stroke-width="10"/>
+    <g transform="translate(123 845) scale(1.45)">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(0 -1) scale(1.6)">
+          <path d="M-14 0Q-23-23 -1-3Q-4-26 6-21Q13-17 6-4Q25-16 15-2L11 2Z" fill="#77cd98" stroke="#479a83" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(-19 -8) scale(.9)">
+          <g fill="#fffef9" stroke="#e4b468" stroke-width="1.5">
+            <path d="M0-8C3-25 22-15 10-3C30 0 17 20 6 10C6 29-14 20-9 8C-26 16-26-7-12-5C-23-21-2-23 0-8Z"/>
+            <circle r="6" fill="#ffc960"/>
+          </g>
+        </g>
+        <g transform="translate(13 2) scale(.6)">
+          <g fill="#fffef9" stroke="#e4b468" stroke-width="1.5">
+            <path d="M0-8C3-25 22-15 10-3C30 0 17 20 6 10C6 29-14 20-9 8C-26 16-26-7-12-5C-23-21-2-23 0-8Z"/>
+            <circle r="6" fill="#ffc960"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(1343 853) scale(1.8)">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(0 -1) scale(1.6)">
+          <path d="M-14 0Q-23-23 -1-3Q-4-26 6-21Q13-17 6-4Q25-16 15-2L11 2Z" fill="#77cd98" stroke="#479a83" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(-19 -8) scale(.9)">
+          <g fill="#fffef9" stroke="#e4b468" stroke-width="1.5">
+            <path d="M0-8C3-25 22-15 10-3C30 0 17 20 6 10C6 29-14 20-9 8C-26 16-26-7-12-5C-23-21-2-23 0-8Z"/>
+            <circle r="6" fill="#ffc960"/>
+          </g>
+        </g>
+        <g transform="translate(13 2) scale(.6)">
+          <g fill="#fffef9" stroke="#e4b468" stroke-width="1.5">
+            <path d="M0-8C3-25 22-15 10-3C30 0 17 20 6 10C6 29-14 20-9 8C-26 16-26-7-12-5C-23-21-2-23 0-8Z"/>
+            <circle r="6" fill="#ffc960"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -36,13 +36,9 @@ body:has(.study) {
   padding: 12px 8px; margin: 18px 0 0; border-radius: 12px;
 }
 .module, .result { width: min(100%, 1180px); margin: auto; }
-.module .voyage { padding: 0; }
 .module .page { max-width: 960px; margin: auto; }
 .module .page:not(.growth) { padding-inline: clamp(12px, 3vw, 42px); }
 .module .home { max-width: 1020px; margin: auto; }
-.module .sea { height: clamp(340px, 52svh, 630px); }
-.module .departure { padding-top: 2vh; width: min(100%, 960px); margin-inline: auto; }
-.module .departure img { width: clamp(110px, 15vh, 178px); }
 .exercise {
   width: 100%; margin: auto;
   text-align: center; font-size: clamp(18px, min(1.65vw, 2.55vh), 32px);
@@ -111,7 +107,6 @@ body:has(.study) {
 @media (max-height: 720px) {
   .study-bar { min-height: 60px; padding-block: 13px 1px; }
   .step { margin-bottom: 20px; }
-  .module .sea { height: clamp(270px, 48svh, 350px); }
   .quiz .options { margin-block: 15px; }
   .quiz .challenge h3 { font-size: 26px; }
   .quiz .explain { margin-top: 10px; }
@@ -122,7 +117,6 @@ body:has(.study) {
   .study-bar h1 { font-size: 17px; letter-spacing: 0; }
   .study-bar > button.link { font-size: 14px; gap: 2px; padding: 6px; border-radius: 20px; }
   .study-bar > button.link svg { width: 16px; }
-  .module .sea { height: clamp(300px, 100svh - 211px, 435px); }
   .study-options { padding: 18px; }
   .quiz .options { align-items: stretch; }
   .quiz .options button { min-height: 52px; }
@@ -151,11 +145,7 @@ body:has(.study) {
 @media (min-width: 681px) and (max-height: 500px) {
   .study { padding-bottom: 8px; }
   .study:has(.pinyin) { padding-bottom: 24px; }
-  .module .sea { display: grid; grid-template-columns: repeat(5, 1fr); height: 192px; }
-  .module .sea > svg, .module .departure img, .home .lesson img { display: none; }
-  .module .sea .island { position: static; transform: none; align-content: center; }
-  .module .island > span .picture { transform: none; }
-  .module .island > span { height: 32px; width: 52px; font-size: 23px; }
+  .home .lesson img { display: none; }
   .home .subject-list { padding-block: 4px; }
   .home .subject-list h2 { margin-bottom: 4px; }
   .home .subject-list button { min-height: 40px; padding-block: 2px; font-size: 16px; }
