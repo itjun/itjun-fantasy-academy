@@ -45,6 +45,7 @@ export function App() {
   const [round, setRound] = useState<Round | null>(null)
   const [result, setResult] = useState<Report | null>(null)
   const [unsaved, setUnsaved] = useState<Entry | null>(null)
+  const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null)
   const [isSaving, setSaving] = useState(false)
   const [isRecord, setRecord] = useState(false)
   const isLocked = useRef(false)
@@ -76,20 +77,28 @@ export function App() {
     }
   }
 
-  function leave() {
-    if (isLocked.current) return false
-    if (unsaved && !window.confirm('这一轮还没保存，离开会丢失成绩。确定离开吗？')) return false
-    setUnsaved(null)
-    setResult(null)
-    return true
+  function leave(next: () => void) {
+    if (isLocked.current) return
+    function proceed() {
+      setPendingLeave(null)
+      setUnsaved(null)
+      setResult(null)
+      next()
+    }
+    if (unsaved || (round && !result)) {
+      setPendingLeave(() => proceed)
+      return
+    }
+    proceed()
   }
 
   function start(next: Course, review?: string[], stage?: number) {
-    if (!leave()) return
-    setCourse(next)
-    if (page === '混合' && 'parts' in next) setMix(next)
-    setRound(startRound(next, review, stage))
-    isSubmitted.current = false
+    leave(() => {
+      setCourse(next)
+      if (page === '混合' && 'parts' in next) setMix(next)
+      setRound(startRound(next, review, stage))
+      isSubmitted.current = false
+    })
   }
 
   function enter(stage: number) {
@@ -97,10 +106,10 @@ export function App() {
   }
 
   function go(target: Page) {
-    if (round && !result && !window.confirm('还没交卷，离开会放弃本轮。确定返回吗？')) return
-    if (!leave()) return
-    setRound(null)
-    setPage(target)
+    leave(() => {
+      setRound(null)
+      setPage(target)
+    })
   }
 
   async function save(entry: Entry) {
@@ -176,6 +185,15 @@ export function App() {
   return <main className="study">
     <StudyBar back={() => go(page)} label={page} isSaving={isSaving}
       title={stage === undefined ? course.title : trail[stage].name}/>
+    {pendingLeave && <dialog className="updates" ref={dialog => dialog?.showModal()}
+      aria-labelledby="leave-title" aria-describedby="leave-message" onClose={() => setPendingLeave(null)}>
+      <h2 id="leave-title">{unsaved ? '成绩还没保存，确定离开吗？' : '确定返回' + page + '吗？'}</h2>
+      <p id="leave-message">{unsaved ? '离开后会丢失这一轮的成绩。' : '还没交卷，返回后不会保留这一轮的答案。'}</p>
+      <form method="dialog" className="actions">
+        <button>{unsaved ? '留在这里' : '继续答题'}</button>
+        <button type="button" className="secondary" onClick={pendingLeave}>{unsaved ? '确认离开' : '确认返回'}</button>
+      </form>
+    </dialog>}
     {result ? <section className="result" aria-live="polite">
       {stage !== undefined && <>
         <div className="medals">
