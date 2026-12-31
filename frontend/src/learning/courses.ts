@@ -1,5 +1,5 @@
 import { chinese, poems, vocabulary, mapCards, history, people, nature, space, type Card } from '../subjects/bank.ts'
-import { limits, makeRound, formula, parseQuestion, type Limit, type Operation } from '../subjects/math/arithmetic.ts'
+import { calculationHint, limits, makeRound, formula, parseQuestion, type Limit, type Operation } from '../subjects/math/arithmetic.ts'
 
 export const subjects = ['数学', '语文', '英语', '地理', '历史', '科学'] as const
 export type Subject = typeof subjects[number]
@@ -104,7 +104,7 @@ export function lookup(course: Course, key: string): Card {
   const { lesson, itemKey } = sourceOf(course, key)
   if ('mode' in lesson) {
     const q = parseQuestion(itemKey, lesson.mode, lesson.limit)
-    return { id: key, kind: 'number', options: [], prompt: itemKey + ' = ?', answer: String(q.answer), note: '' }
+    return { id: key, kind: 'number', options: [], prompt: itemKey + ' = ?', answer: String(q.answer), note: calculationHint(q) }
   }
   const card = lesson.cards.find(item => item.id === itemKey)
   if (!card) throw new Error('找不到题目。')

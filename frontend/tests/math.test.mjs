@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { limits, makeRound, isCorrect, nextQuestion } from '../src/subjects/math/arithmetic.ts'
+import { calculationHint, parseQuestion, limits, makeRound, isCorrect, nextQuestion } from '../src/subjects/math/arithmetic.ts'
 import { formatTime, isNewRecord } from '../src/records.ts'
 
 for (const limit of limits) {
@@ -16,6 +16,18 @@ for (const limit of limits) {
     }
   })
 }
+
+test('算术错题按题目提示凑十、拆数、退位和乘除关系', () => {
+  const hint = key => calculationHint(parseQuestion(key, 'all', 100))
+  assert.match(hint('8 + 7'), /加 2 凑成 10，再加 5/)
+  assert.match(hint('34 + 28'), /先加 20，再加 8/)
+  assert.match(hint('13 − 5'), /减去 3 到 10，再减 2/)
+  assert.match(hint('30 − 7'), /10 − 7/)
+  assert.match(hint('6 × 8'), /6 × 7，再加一个 6/)
+  assert.match(hint('48 ÷ 6'), /6 乘几等于 48/)
+  assert.match(hint('0 + 6'), /加上 0/)
+  assert.match(hint('7 − 7'), /拿走/)
+})
 
 test('空白不能算零，自动跳题会绕回未答对的题', () => {
   const questions = [{ left: 1, sign: '−', right: 1, answer: 0 }, { left: 1, sign: '+', right: 1, answer: 2 }]

@@ -92,7 +92,7 @@ function Challenge({ card, isLast, next }: { card: Card, isLast: boolean, next: 
     </>}
     {value && <div className="explain" role="status">
       <p>{isRight ? <b className="correct"><Picture name="star"/> 答对啦！</b> : <>你的答案是 <del>{value}</del>，正确答案是 <b>{card.answer}</b></>}</p>
-      {card.note && <p>{card.note}</p>}
+      {card.note && (card.kind !== 'number' || !isRight) && <p>{card.note}</p>}
       <button autoFocus onClick={() => next(value)}>{isLast ? '查看成绩' : '下一题'}</button>
     </div>}
   </div>

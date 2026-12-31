@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { isCorrect, nextQuestion, parseQuestion, type Limit, type Operation } from './arithmetic'
+import { calculationHint, isCorrect, nextQuestion, parseQuestion, type Limit, type Operation } from './arithmetic'
 import { Step } from '../../learning/Study'
 
 type Props = { keys: string[], mode: Operation, limit: Limit, isReview: boolean, onFinish: (values: string[]) => void }
@@ -74,7 +74,7 @@ export function Practice({ keys, mode, limit, isReview, onFinish }: Props) {
         onChange={e => changeAnswer(e.target.value)} onFocus={e => e.target.select()} onKeyDown={navigate} />
     </label>
     <p role="status">{hint || (isRight ? '答对啦！' : inputs[index] && !String(q.answer).startsWith(inputs[index])
-      ? '再算一算，也可以先做下一题。' : '填上答案，答对就自动跳题。')}</p>
+      ? calculationHint(q) : '填上答案，答对就自动跳题。')}</p>
     <div className="actions">
       <button className="secondary" disabled={!index} onClick={() => move(index - 1)}><ArrowLeft/>上一题</button>
       {!isLast && <button className="secondary" onClick={() => move(index + 1)}>下一题<ArrowRight/></button>}

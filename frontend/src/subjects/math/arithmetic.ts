@@ -55,6 +55,34 @@ export function formula(q: Question) {
   return q.left + ' ' + q.sign + ' ' + q.right
 }
 
+export function calculationHint({ left, sign, right }: Question) {
+  if (sign === '÷') return `想一想，${right} 乘几等于 ${left}？`
+  if (sign === '×') {
+    if (left === 1 || right === 1) return '一个数乘 1，还是它自己。'
+    return `先算 ${left} × ${right - 1}，再加一个 ${left}。`
+  }
+  if (sign === '+' && (!left || !right)) return '一个数加上 0，还是它自己。'
+  if (sign === '−' && !right) return '减去 0，原来的数不变。'
+  if (sign === '−' && left === right) return '全部拿走，还剩多少？'
+
+  const ones = right % 10
+  const tens = right - ones
+  if (tens && ones) {
+    const action = sign === '+' ? '加' : '减'
+    return `把 ${right} 拆开，先${action} ${tens}，再${action} ${ones}。`
+  }
+  if (tens) return `把 ${right} 看成 ${tens / 10} 个十，十个十个地${sign === '+' ? '加' : '减'}。`
+  if (sign === '+') {
+    const step = 10 - left % 10
+    if (step < right) return `先给 ${left} 加 ${step} 凑成 ${left + step}，再加 ${right - step}。`
+    return `从 ${Math.max(left, right)} 开始，往后数 ${Math.min(left, right)} 下。`
+  }
+  const step = left % 10
+  if (!step) return `从 ${left} 里拿出一个十，先算 10 − ${right}。`
+  if (step < right) return `先从 ${left} 减去 ${step} 到 ${left - step}，再减 ${right - step}。`
+  return `从 ${left} 开始，倒着数 ${right} 下。`
+}
+
 export function parseQuestion(key: string, mode: Operation, limit: Limit): Question {
   const parts = /^(0|[1-9]\d{0,2}) ([+−×÷]) (0|[1-9]\d{0,2})$/.exec(key)
   if (!parts) throw new Error('算式格式有误')
